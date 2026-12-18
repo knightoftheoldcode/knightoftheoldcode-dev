@@ -51,3 +51,5 @@ group :test do
   gem "minitest-reporters"
   gem "rack-test"
 end
+
+gem "bridgetown-feed", "~> 4.0"
