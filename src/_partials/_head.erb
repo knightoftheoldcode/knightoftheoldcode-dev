@@ -1,11 +1,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<% resource_title = strip_html(strip_newlines(title)) %>
-<title><% if resource_title != "Index" %><%= resource_title %> | <%= metadata.title %><% else %><%= metadata.title %>: <%= metadata.tagline %><% end %></title>
-
-<meta name="description" content="<%= metadata.description %>" />
-
+<% page_title = strip_html(strip_newlines(title.to_s)) %>
+<title><% if page_title.empty? || page_title == "Index" %><%= metadata.title %><% else %><%= page_title %> | <%= metadata.title %><% end %></title>
+<meta name="description" content="<%= strip_newlines(resource.data.description || metadata.description) %>" />
+<meta name="color-scheme" content="light dark" />
 <link rel="stylesheet" href="<%= asset_path :css %>" />
 <script src="<%= asset_path :js %>" defer></script>
 <%= live_reload_dev_js %>
-<%= seo %>
+<%= seo title: false %>

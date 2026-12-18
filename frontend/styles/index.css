@@ -1,84 +1,184 @@
+/* Plain v0 styles for knightoftheoldcode.dev.
+   The variables use the KotOC token names (tokens.css, brand restyle #25) with plain gray
+   values and system fonts for now. The restyle replaces the :root blocks with the tokens;
+   the rules below stay. */
+
 :root {
-  --body-background: #f2f2f2;
-  --body-color: #444;
-  --heading-color: black;
-  --action-color: #d64045;
+  --color-ground: #ffffff;
+  --color-surface: #f4f4f4;
+  --color-line: #d4d4d4;
+  --color-text-body: #2b2b2b;
+  --color-text-strong: #111111;
+  --color-text-muted: #5c5c5c;
+  --color-accent-text: #1f4fb5;
+  --color-code-ground: #f4f4f4;
+
+  --font-body: Georgia, "Times New Roman", serif;
+  --font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-sm: 0.889rem;
+  --text-body: 1.125rem;
+  --text-lg: 1.406rem;
+  --text-xl: 1.758rem;
+  --text-2xl: 2.197rem;
+  --leading-body: 1.6;
+  --leading-heading: 1.25;
+  --measure: 68ch;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-md: 4px;
 }
 
-body {
-  background: var(--body-background);
-  color: var(--body-color);
-  font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    "Helvetica", "Arial", sans-serif;
-  margin: 0 8px;
-  font-size: 108%;
-  line-height: 1.5;
-}
-
-a {
-  color: var(--action-color);
-  text-decoration: underline;
-  text-decoration-color: #ffb088;
-}
-
-h1 {
-  margin: 1rem 0 3rem;
-  text-align: center;
-  font-weight: 900;
-  font-size: 2.5rem;
-  color: var(--heading-color);
-  line-height: 1.2;
-}
-
-body > header {
-  margin: 1rem;
-  text-align: center;
-}
-
-body > header img {
-  display: inline-block;
-  width: 400px;
-  max-width: 100%;
-}
-
-body > nav ul {
-  margin: 2rem 0;
-  padding: 0;
-  list-style-type: none;
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  font-size: 1.3rem;
-  font-weight: bold;
-}
-
-body > nav a {
-  text-decoration: none;
-}
-
-main {
-  margin: 2rem auto 4rem;
-  max-width: 65rem;
-  min-height: calc(100vh - 200px);
-  padding: 25px 25px 50px;
-  background: white;
-  box-shadow: 2px 3px 3px #ddd;
-  border-radius: 3px;
-
-  @media (max-width: 500px) {
-    padding: 16px 16px 50px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #161616;
+    --color-surface: #222222;
+    --color-line: #3a3a3a;
+    --color-text-body: #dcdcdc;
+    --color-text-strong: #f5f5f5;
+    --color-text-muted: #a3a3a3;
+    --color-accent-text: #8fb3ff;
+    --color-code-ground: #222222;
   }
 }
 
-footer {
-  text-align: center;
-  margin-bottom: 4rem;
-  font-size: 1em;
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-text-body);
+  font: var(--text-body) / var(--leading-body) var(--font-body);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--color-text-strong);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
+h2 { font-size: var(--text-xl); margin: var(--space-7) 0 var(--space-4); }
+h3 { font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-3); }
+
+a { color: var(--color-accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+
+.skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-ground);
+  border: 2px solid var(--color-accent-text);
+  border-radius: var(--radius-md);
+}
+.skip:focus { top: var(--space-3); }
+
+/* One column width for header, main and footer, in rem so it doesn't change with each
+   element's font (ch would). The text measure inside it stays --measure. */
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+.prose, .intro { max-width: var(--measure); }
+
+/* Header and footer */
+.site-header { border-bottom: 1px solid var(--color-line); }
+.site-header .bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  font-family: var(--font-heading);
+}
+.brand {
+  font-weight: 700;
+  color: var(--color-text-strong);
+  text-decoration: none;
+}
+.site-header ul {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header nav a { text-decoration: none; }
+.site-header nav a[aria-current="page"] { text-decoration: underline; }
+
+main { padding-top: var(--space-7); padding-bottom: var(--space-8); }
+
+.site-footer {
+  border-top: 1px solid var(--color-line);
+  padding: var(--space-5) 0;
+  color: var(--color-text-muted);
+  font: var(--text-sm) / var(--leading-body) var(--font-heading);
+}
+.site-footer p { margin: 0; }
+
+/* Home page */
+.intro p { margin: 0 0 var(--space-3); }
+.tagline { color: var(--color-text-muted); font-style: italic; }
+
+.post-list { margin: 0; padding: 0; list-style: none; }
+.post-list li { padding: var(--space-5) 0; border-top: 1px solid var(--color-line); }
+.post-list h3 { margin: 0 0 var(--space-1); }
+.post-list h3 a { color: var(--color-text-strong); text-decoration: none; }
+.post-list h3 a:hover { text-decoration: underline; }
+.post-list p { margin: var(--space-2) 0 0; }
+
+.meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: var(--text-sm) / var(--leading-body) var(--font-mono);
+}
+
+/* Posts and pages */
+.post-header { margin-bottom: var(--space-6); }
+.post-header h1 { margin-bottom: var(--space-2); }
+
+.prose img { max-width: 100%; height: auto; }
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  background: var(--color-code-ground);
+  border-radius: var(--radius-md);
+  line-height: 1.5;
+}
+.prose blockquote {
+  margin: var(--space-5) 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-line);
+  color: var(--color-text-muted);
+}
+
+.back {
+  margin-top: var(--space-7);
+  font-family: var(--font-heading);
 }
 
 hr {
   border: none;
-  border-top: 2px dotted #bbb;
-  margin: 3rem 0;
+  border-top: 1px solid var(--color-line);
+  margin: var(--space-7) 0;
 }
