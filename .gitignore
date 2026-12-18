@@ -1,0 +1,7 @@
+.DS_Store
+
+# Licensed MB Type fonts: never commit (pulled in CI from the private store)
+*.woff
+*.woff2
+*.otf
+*.ttf
