@@ -5,6 +5,7 @@
       <ul>
         <li><a href="<%= relative_url '/' %>"<% if @resource.relative_url == relative_url('/') %> aria-current="page"<% end %>>Posts</a></li>
         <li><a href="<%= relative_url '/about/' %>"<% if @resource.relative_url == relative_url('/about/') %> aria-current="page"<% end %>>About</a></li>
+        <li><a href="<%= relative_url '/now/' %>"<% if @resource.relative_url == relative_url('/now/') %> aria-current="page"<% end %>>Now</a></li>
       </ul>
     </nav>
   </div>
