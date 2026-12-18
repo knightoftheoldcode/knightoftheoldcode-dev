@@ -18,6 +18,16 @@ Bridgetown.configure do |config|
   # The base hostname & protocol for your site, e.g. https://example.com
   url ""
 
+  # Post dates show in Mountain Time, where the posts are written.
+  timezone "America/Denver"
+
+  # Posts live at /posts/<slug>/: short, and stable if a post's date or category changes.
+  collections do
+    posts do
+      permalink "/posts/:slug/"
+    end
+  end
+
   # Available options are `erb` (default), `serbea`, or `liquid`
   template_engine "erb"
 

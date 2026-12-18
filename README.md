@@ -19,7 +19,7 @@ Built in public from the first commit. Work starts as a GitHub issue, and each p
 
 ## Status
 
-Scaffolded: stock [Bridgetown](https://www.bridgetownrb.com) 2.2.2, no content yet. The first version is a plain blog built with [Bridgetown](https://www.bridgetownrb.com). The brand styling comes after.
+A plain blog on [Bridgetown](https://www.bridgetownrb.com) 2.2.2: the home page lists posts newest first, and each post has its own page at `/posts/<slug>/`. The styles are deliberately plain; the brand restyle comes after (#25).
 
 ## Run it locally
 

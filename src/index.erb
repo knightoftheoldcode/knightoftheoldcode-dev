@@ -1,0 +1,29 @@
+---
+layout: default
+---
+
+<section class="intro">
+  <h1><%= site.metadata.title %></h1>
+  <p><%= site.metadata.description %></p>
+  <p class="tagline"><%= site.metadata.tagline %></p>
+</section>
+
+<section class="posts" aria-labelledby="posts-heading">
+  <h2 id="posts-heading">Posts</h2>
+  <% posts = collections.posts.resources.sort_by(&:date).reverse %>
+  <% if posts.empty? %>
+    <p>No posts yet. The first ones are on the way.</p>
+  <% else %>
+    <ol class="post-list" reversed>
+      <% posts.each do |post| %>
+        <li>
+          <h3><a href="<%= post.relative_url %>"><%= post.data.title %></a></h3>
+          <p class="meta"><time datetime="<%= post.date.strftime("%Y-%m-%d") %>"><%= post.date.strftime("%B %-d, %Y") %></time></p>
+          <% if post.data.description %>
+            <p><%= post.data.description %></p>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+  <% end %>
+</section>
