@@ -1,4 +1,17 @@
-# knightoftheoldcode.dev
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/kotoc-mark.svg">
+    <img src=".github/assets/kotoc-mark-light.svg" alt="Knight of the Old Code: a heater shield holding a terminal prompt" width="64">
+  </picture>
+</p>
+
+<h1 align="center">knightoftheoldcode.dev</h1>
+
+<p align="center">Blog, resume and portfolio, built in public from the first commit.</p>
+
+<p align="center">A <a href="https://github.com/knightoftheoldcode">Knight of the Old Code</a> project · <a href="https://knightoftheoldcode.dev">knightoftheoldcode.dev</a></p>
+
+---
 
 The site of Knight of the Old Code: a seasoned engineer, 30 years in, showing how the old craft and the new AI tools fit together. Blog first, then the resume and portfolio.
 
