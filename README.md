@@ -40,6 +40,22 @@ bin/bridgetown test     # build the site and run the Minitest suite in test/
 
 If a command runs the wrong Ruby, check `ruby -v` in the repo folder. Scripts and non-interactive shells can pick up the system Ruby; `mise exec -- bin/bridgetown start` uses the pinned one.
 
+## Deploys
+
+GitHub Actions (`.github/workflows/site.yml`) builds and tests every push and pull request, then uploads the build to Cloudflare Pages:
+
+- **Pull requests** get a preview deploy. Its URL lands in one PR comment that is edited on each push. Previews are public to anyone with the link; Cloudflare marks them `noindex`. PRs from forks build and test but don't deploy, so they never see the secrets.
+- **Merges to `main`** deploy to production at https://knightoftheoldcode.dev.
+
+The Cloudflare API token and account ID live only in the repo's Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Until they are set, the deploy job skips the upload and the check stays green. The Pages project, domain and DNS are managed with Terraform in a separate infrastructure repo.
+
+### Rolling back
+
+1. **Fastest (seconds):** Cloudflare dashboard > Workers & Pages > `knightoftheoldcode-dev` > Deployments, find the last good production deployment, then its menu > **Rollback to this deployment**. Nothing in git changes, so do step 2 too, or the next merge redeploys the bad version.
+2. **The lasting fix:** `git revert <bad commit>` on a branch, open a PR and merge it. CI deploys the reverted site to production.
+
+Check afterwards: `curl -sI https://knightoftheoldcode.dev | head -1` returns 200, and the page shows what you expect.
+
 ## Fonts
 
 The site uses licensed fonts from MB Type (Concourse, Equity, Triplicate). They are not in this repo. CI pulls them from a private store. Forks and local builds fall back to free stand-ins (Source Sans 3, Source Serif 4, Courier Prime), so the layout stays the same.
