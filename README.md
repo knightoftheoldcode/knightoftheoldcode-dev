@@ -6,7 +6,26 @@ Built in public from the first commit. Work starts as a GitHub issue, and each p
 
 ## Status
 
-Planning. The first version is a plain blog built with [Bridgetown](https://www.bridgetownrb.com). The brand styling comes after.
+Scaffolded: stock [Bridgetown](https://www.bridgetownrb.com) 2.2.2, no content yet. The first version is a plain blog built with [Bridgetown](https://www.bridgetownrb.com). The brand styling comes after.
+
+## Run it locally
+
+You need Ruby and Node at the versions in `.ruby-version` and `.node-version`. With [mise](https://mise.jdx.dev), `mise install` in the repo folder sets up both.
+
+```sh
+bundle install
+npm install
+bin/bridgetown start    # http://localhost:4000, rebuilds as you edit
+```
+
+Other commands:
+
+```sh
+bin/bridgetown deploy   # production build into output/
+bin/bridgetown test     # build the site and run the Minitest suite in test/
+```
+
+If a command runs the wrong Ruby, check `ruby -v` in the repo folder. Scripts and non-interactive shells can pick up the system Ruby; `mise exec -- bin/bridgetown start` uses the pinned one.
 
 ## Fonts
 
