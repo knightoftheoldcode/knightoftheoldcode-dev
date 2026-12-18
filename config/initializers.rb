@@ -16,7 +16,8 @@
 
 Bridgetown.configure do |config|
   # The base hostname & protocol for your site, e.g. https://example.com
-  url ""
+  # Absolute links (the feed, canonical URLs) use it; page links stay relative.
+  url "https://knightoftheoldcode.dev"
 
   # Post dates show in Mountain Time, where the posts are written.
   timezone "America/Denver"
@@ -112,5 +113,6 @@ Bridgetown.configure do |config|
 
   # For more documentation on how to configure your site using this initializers file,
   # visit: https://edge.bridgetownrb.com/docs/configuration/initializers/
-  init :"bridgetown-seo-tag" 
+  init :"bridgetown-seo-tag"
+  init :"bridgetown-feed" 
 end

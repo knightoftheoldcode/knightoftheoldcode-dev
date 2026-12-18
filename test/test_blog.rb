@@ -1,5 +1,6 @@
 require "minitest_helper"
 require "yaml"
+require "rexml/document"
 
 class TestBlog < Bridgetown::Test
   # Every post in src/_posts, newest first, read from the files so the tests follow the content.
@@ -62,6 +63,29 @@ class TestBlog < Bridgetown::Test
     it "the about page has no leftover template text" do
       html get "/about/"
       expect(document.query_selector("main").text).wont_include "Bridgetown site template"
+    end
+  end
+
+  describe "feed" do
+    it "is an Atom feed with every post, newest first, each id its permanent URL" do
+      get "/feed.xml"
+      expect(last_response.status).must_equal 200
+      feed = REXML::Document.new(last_response.body)
+      expect(feed.root.name).must_equal "feed"
+      entries = feed.root.get_elements("entry")
+      expect(entries.map { _1.elements["title"].text }).must_equal POSTS.map { _1[:title] }
+      urls = POSTS.map { "https://knightoftheoldcode.dev#{_1[:url]}" }
+      expect(entries.map { _1.elements["id"].text }).must_equal urls
+      expect(entries.map { _1.elements["link[@rel='alternate']"].attributes["href"] }).must_equal urls
+    end
+
+    it "is linked from the head and the footer of every page" do
+      ["/", "/about/", "/now/", *POSTS.map { _1[:url] }].each do |url|
+        html get url
+        link = document.query_selector("head link[rel='alternate'][type='application/atom+xml']")
+        expect(link["href"]).must_equal "https://knightoftheoldcode.dev/feed.xml"
+        expect(document.query_selector("footer a[href='/feed.xml']")).wont_be_nil
+      end
     end
   end
 end
