@@ -41,4 +41,27 @@ class TestBlog < Bridgetown::Test
       end
     end
   end
+
+  describe "about and now pages" do
+    { "/about/" => "About", "/now/" => "Now" }.each do |url, title|
+      it "#{url} has its title as the one h1 and is current in the nav" do
+        html get url
+        expect(last_response.status).must_equal 200
+        h1s = document.query_selector_all("h1")
+        expect(h1s.size).must_equal 1
+        expect(h1s.first.text.strip).must_equal title
+        expect(document.query_selector("nav a[aria-current='page']").text.strip).must_equal title
+      end
+    end
+
+    it "the now page says when it was last updated" do
+      html get "/now/"
+      expect(document.query_selector(".prose time, article time")["datetime"]).must_match(/\A\d{4}-\d{2}-\d{2}\z/)
+    end
+
+    it "the about page has no leftover template text" do
+      html get "/about/"
+      expect(document.query_selector("main").text).wont_include "Bridgetown site template"
+    end
+  end
 end
