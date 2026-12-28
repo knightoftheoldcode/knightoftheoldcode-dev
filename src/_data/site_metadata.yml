@@ -1,7 +1,7 @@
 # Site settings, read in templates as site.metadata.<key>.
 
 title: Knight of the Old Code
-tagline: A puzzle? An enigma? Naw, just a Rocky Mountain Redneck with a keyboard.
+tagline: A puzzle? An enigma? Naw, just a Rocky Mountain Redneck with a highfalutin keyboard.
 description: >-
   A seasoned engineer, 30 years in, showing how the old craft and the new AI tools fit together.
 repo: https://github.com/knightoftheoldcode/knightoftheoldcode-dev
