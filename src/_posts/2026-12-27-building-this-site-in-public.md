@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Building this site in public"
+title: "Building This Site in Public"
 description: "How knightoftheoldcode.dev went from an empty repo to a live, deployed blog in one evening, built with an AI agent and every step out in the open."
 date: 2026-12-27 07:00:00 -0700
 categories: building-in-public
