@@ -3,8 +3,9 @@
 require "json"
 require "open3"
 
-# Gives every post a branded share card at /posts/<slug>/card.png, and points the post's
-# og:image at it. A post with its own `image` in front matter keeps that one instead.
+# Gives every visible page a branded share card at <page url>/card.png, and points the page's
+# og:image at it. Visible means any HTML page not marked `noindex`, so new pages are covered
+# without being listed. A page with its own `image` in front matter keeps that one instead.
 # scripts/share-cards.js draws the cards in Chrome. `bin/bridgetown start` skips the drawing,
 # so writing a post stays fast and doesn't need Chrome.
 class Builders::ShareCards < SiteBuilder
@@ -14,9 +15,9 @@ class Builders::ShareCards < SiteBuilder
     cards = {}
 
     generator do
-      posts = site.collections.posts.resources.reject { it.data.image }
-      cards = posts.to_h { [card_path(it), { title: it.data.title, category: category(it) }] }
-      posts.each { it.data.image = image(it) }
+      pages = site.resources.select { visible?(it) && !it.data.image }
+      cards = pages.to_h { [card_path(it), card(it)] }
+      pages.each { it.data.image = image(it) }
     end
 
     hook :site, :post_write do |site|
@@ -26,14 +27,29 @@ class Builders::ShareCards < SiteBuilder
 
   private
 
-  def card_path(post) = "#{post.relative_url}card.png"
+  def visible?(page) = page.destination&.output_ext == ".html" && !page.data.noindex
+
+  def card_path(page) = File.join(page.relative_url.delete_suffix(".html"), "card.png")
+
+  # Posts show their category above the title. Other pages show their description below it.
+  def card(page)
+    if page.collection.label == "posts"
+      { title: page.data.title, category: category(page) }
+    elsif page.relative_url == "/"
+      { title: site.metadata.title, description: site.metadata.description }
+    else
+      { title: page.data.title, description: page.data.description }
+    end
+  end
 
   # The post's first category in words: "building-in-public" is "Building in public".
   def category(post) = post.data.categories&.first.to_s.tr("-", " ").capitalize
 
-  def image(post)
-    alt = [post.data.title, category(post), site.metadata.title].reject(&:empty?).join(". ")
-    { "path" => card_path(post), "width" => 1200, "height" => 630, "alt" => alt }
+  def image(page)
+    title, category, description = card(page).values_at(:title, :category, :description)
+    alt = [title, category, description&.strip&.chomp("."), site.metadata.title]
+      .compact.reject(&:empty?).uniq.join(". ")
+    { "path" => card_path(page), "width" => 1200, "height" => 630, "alt" => alt }
   end
 
   def draw(site, cards)

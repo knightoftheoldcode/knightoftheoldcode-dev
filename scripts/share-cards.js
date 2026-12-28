@@ -1,6 +1,6 @@
-// Draws the share card for each post: a 1200 x 630 PNG that social sites show with a link.
-// plugins/builders/share_cards.rb runs this at the end of a build and passes the posts as JSON
-// on stdin: { name, domain, cards: [{ title, category, file }] }. Needs Chrome.
+// Draws the share card for each page: a 1200 x 630 PNG that social sites show with a link.
+// plugins/builders/share_cards.rb runs this at the end of a build and passes the pages as JSON
+// on stdin: { name, domain, cards: [{ title, category, description, file }] }. Needs Chrome.
 // Colors, type and the mark come from brand/, and the fonts from the site's own fonts.css.
 import { mkdirSync, readFileSync } from "node:fs"
 import { dirname } from "node:path"
@@ -39,6 +39,7 @@ const styles = `
     margin: 0; color: var(--color-text-strong); text-wrap: balance; overflow-wrap: anywhere;
     font: var(--weight-bold) var(--text-3xl) / var(--leading-tight) var(--font-heading);
   }
+  h1 + p { margin: var(--space-4) 0 0; color: var(--color-text-soft); text-wrap: balance; }
   footer {
     grid-column: 1 / -1; padding-top: var(--space-4); border-top: 2px solid var(--color-line);
     display: flex; justify-content: space-between;
@@ -46,10 +47,14 @@ const styles = `
   footer b { color: var(--color-text-strong); font-family: var(--font-heading); }
 `
 
-const card = ({ title, category }) => `<!doctype html>
+const card = ({ title, category, description }) => `<!doctype html>
   <html lang="en" data-theme="dark"><head><meta charset="utf-8"><style>${styles}</style></head><body>
     ${read("brand/mark/kotoc-mark-current.svg")}
-    <main>${category ? `<p>${escapeHtml(category)}</p>` : ""}<h1>${escapeHtml(title)}</h1></main>
+    <main>
+      ${category ? `<p>${escapeHtml(category)}</p>` : ""}
+      <h1>${escapeHtml(title)}</h1>
+      ${description ? `<p>${escapeHtml(description)}</p>` : ""}
+    </main>
     <footer><b>${escapeHtml(name)}</b><span>${escapeHtml(domain)}</span></footer>
   </body></html>`
 
@@ -71,11 +76,11 @@ const browser = await chromium.launch(
 )
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
-  for (const { file, ...post } of cards) {
-    await page.setContent(card(post))
+  for (const { file, ...content } of cards) {
+    await page.setContent(card(content))
     await page.evaluate(() => document.fonts.ready)
     if (!(await page.evaluate(fitTitle)))
-      throw new Error(`Title too long for a card: ${post.title}`)
+      throw new Error(`Text too long for a card: ${content.title}`)
     mkdirSync(dirname(file), { recursive: true })
     await page.screenshot({ path: file })
   }

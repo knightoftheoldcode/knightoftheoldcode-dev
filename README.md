@@ -98,7 +98,15 @@ Callouts are `.field-note` (a tip), `.gotcha` (a trap) and `.quest-log` (links t
 
 ### Share cards
 
-Each post gets a card for link previews: its title, first category and the mark, at `/posts/<slug>/card.png`. The build draws it (`plugins/builders/share_cards.rb` and `scripts/share-cards.js`), so there is nothing to make by hand. To use another picture, set `image` in the post's front matter. A title too long for the card stops the build.
+**The rule: every visible page gets a share card**, the picture social sites show with a link. Visible means any page not marked `noindex: true` in its front matter; the error pages and the style guide are. A test fails if a visible page has no card.
+
+There is nothing to make by hand. The build draws each card (`plugins/builders/share_cards.rb` and `scripts/share-cards.js`) and saves it as `card.png` under the page's URL, such as `/posts/<slug>/card.png`:
+
+- **Posts** show the title and first category.
+- **Other pages** show the title and description.
+- **The home page** shows the site's name and description.
+
+To use another picture, set `image` in the page's front matter. Text too long for the card stops the build.
 
 ## Fonts
 
