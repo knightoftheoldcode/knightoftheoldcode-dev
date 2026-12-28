@@ -17,6 +17,14 @@ class TestBlog < Bridgetown::Test
     { title: front["title"], image: front["image"], date:, url: "/posts/#{slug}/" }
   end.sort_by { it[:date] }.reverse.freeze
 
+  # Every HTML page in output/, parsed, by its URL path.
+  def built_pages
+    Dir.glob("**/*.html", base: File.join(ROOT, "output")).to_h do |file|
+      url = "/#{file.sub(%r{(\A|/)index\.html\z}, '\1')}"
+      [url, Nokolexbor::HTML(File.read(File.join(ROOT, "output", file)))]
+    end
+  end
+
   describe "home page" do
     it "has one h1" do
       html get "/"
@@ -56,19 +64,33 @@ class TestBlog < Bridgetown::Test
   end
 
   describe "share cards" do
-    it "gives each post a 1200 x 630 PNG and points the link preview at it" do
-      POSTS.reject { it[:image] }.each do |post|
-        html get post[:url]
-        meta = ->(name) { document.query_selector("meta[property='#{name}']")["content"] }
+    # Read from the build, so a new page is held to the rule without being listed here.
+    it "gives every visible page a 1200 x 630 PNG and points the link preview at it" do
+      noindex = "meta[name='robots'][content='noindex']"
+      visible = built_pages.reject { |_, page| page.at_css(noindex) }
 
-        expect(meta["og:image"]).must_equal "https://knightoftheoldcode.dev#{post[:url]}card.png"
-        expect(meta["og:image:alt"]).must_include post[:title]
+      expect(visible.keys).must_include "/"
+      visible.each do |url, page|
+        meta = ->(name) { page.at_css("meta[property='#{name}']")&.[]("content") }
+        image = meta["og:image"]
 
-        png = File.binread(File.join(ROOT, "output", post[:url], "card.png"))
+        expect(image).wont_be_nil "#{url} has no share card"
+        next unless image.end_with?("/card.png") # a page can set its own image
+
+        expect(image).must_equal "https://knightoftheoldcode.dev#{url}card.png"
+        expect(meta["og:image:alt"]).wont_be_empty
+        expect([meta["og:image:width"], meta["og:image:height"]]).must_equal %w[1200 630]
+
+        png = File.binread(File.join(ROOT, "output", url, "card.png"))
 
         expect(png[1, 3]).must_equal "PNG"
         expect(png[16, 8].unpack("N2")).must_equal [1200, 630]
-        expect([meta["og:image:width"], meta["og:image:height"]]).must_equal %w[1200 630]
+      end
+    end
+
+    it "leaves out the style guide and the error pages" do
+      %w[/style-guide/ /404.html /500.html].each do |url|
+        expect(built_pages.fetch(url).at_css("meta[property='og:image']")).must_be_nil
       end
     end
   end
