@@ -14,8 +14,9 @@ class TestBlog < Bridgetown::Test
                            permitted_classes: [Date, Time])
     slug = File.basename(path, ".md").sub(%r{\A\d{4}-\d{2}-\d{2}-}, "")
     date = File.basename(path)[0, 10]
-    { title: front["title"], image: front["image"], date:, url: "/posts/#{slug}/" }
-  end.sort_by { it[:date] }.reverse.freeze
+    { title: front["title"], image: front["image"], date:, time: front["date"],
+      url: "/posts/#{slug}/", }
+  end.sort_by { it[:time] }.reverse.freeze
 
   # Every HTML page in output/, parsed, by its URL path.
   def built_pages

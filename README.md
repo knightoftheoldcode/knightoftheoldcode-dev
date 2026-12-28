@@ -116,6 +116,8 @@ The brand's typefaces are Equity, Concourse and Triplicate, licensed from MB Typ
 
 Built with AI help, in the open. Spikes get vibe-coded. Real work goes through issues, reviewed pull requests and CI. Decisions live in issues and PRs, review shows where the AI got it wrong, and commits keep their `Co-Authored-By` trailers.
 
+The full process is in [Vibe Code the Spikes, Engineer the Rest](https://knightoftheoldcode.dev/posts/ai-engineering-protocol/).
+
 ## License
 
 MIT for the code and the posts (see [LICENSE](LICENSE)). The licensed fonts are not included.
