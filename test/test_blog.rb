@@ -80,6 +80,19 @@ class TestBlog < Bridgetown::Test
     end
   end
 
+  describe "build log" do
+    it "is in the footer when CI gives it a run to link to, and left out otherwise" do
+      html get "/"
+      link = document.query_selector("footer .build-log a")
+
+      if ENV["BUILD_LOG_URL"]
+        expect(link["href"]).must_equal ENV["BUILD_LOG_URL"]
+      else
+        expect(link).must_be_nil
+      end
+    end
+  end
+
   describe "feed" do
     it "is an Atom feed with every post, newest first, each id its permanent URL" do
       get "/feed.xml"

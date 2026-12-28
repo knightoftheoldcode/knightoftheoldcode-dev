@@ -1,6 +1,7 @@
 // Runs Lighthouse (mobile, simulated slow 4G) on one page per template and holds each to a
 // budget. Scores wobble from run to run, so each page gets three runs and the median counts.
 // The runs go one at a time: Lighthouse times the page, and a busy machine makes it look slow.
+import { appendFileSync } from "node:fs"
 import { launch } from "chrome-launcher"
 import lighthouse from "lighthouse"
 import { pages, serve } from "./site.js"
@@ -18,6 +19,7 @@ const median = (values) => values.toSorted((a, b) => a - b)[Math.floor(values.le
 const site = await serve()
 const chrome = await launch({ chromeFlags: ["--headless=new"] })
 let failed = false
+let lowest = 100
 try {
   for (const path of templates) {
     const runs = []
@@ -32,6 +34,7 @@ try {
         Math.round(100 * median(runs.map((lhr) => lhr.categories[category].score))),
       ]),
     )
+    lowest = Math.min(lowest, ...Object.values(scores))
     const audit = (id) => median(runs.map((lhr) => lhr.audits[id].numericValue))
     const kb = Math.round(audit("total-byte-weight") / 102.4) / 10
     const cls = audit("cumulative-layout-shift")
@@ -55,5 +58,8 @@ try {
   await chrome.kill()
   site.close()
 }
+
+// The footer's build log shows one number: the lowest score of any category on any page.
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `lighthouse=${lowest}\n`)
 
 if (failed) process.exit(1)
