@@ -58,6 +58,8 @@ The Cloudflare API token and account ID live only in the repo's Actions secrets 
 
 Links to other sites are checked weekly instead (`.github/workflows/external-links.yml`), so a site that is down never blocks a deploy.
 
+`main` is protected: changes land by pull request once every check has passed, and force pushes are blocked. Dependabot opens version updates weekly (`.github/dependabot.yml`), and GitHub blocks pushes that contain a known kind of secret.
+
 ### Rolling back
 
 1. **Fastest (seconds):** Cloudflare dashboard > Workers & Pages > `knightoftheoldcode-dev` > Deployments, find the last good production deployment, then its menu > **Rollback to this deployment**. Nothing in git changes, so do step 2 too, or the next merge redeploys the bad version.
