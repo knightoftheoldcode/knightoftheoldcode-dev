@@ -4,7 +4,7 @@ import build from "./config/esbuild.defaults.js"
 //
 // ```
 // import { copy } from 'esbuild-plugin-copy'
-// 
+//
 // const esbuildOptions = {
 //   plugins: [
 //     copy({
@@ -37,8 +37,8 @@ const esbuildOptions = {
     // add new plugins here...
   ],
   globOptions: {
-    excludeFilter: /\.(dsd|lit)\.css$/
-  }
+    excludeFilter: /\.(dsd|lit)\.css$/,
+  },
 }
 
 build(esbuildOptions)

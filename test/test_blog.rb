@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "minitest_helper"
 require "yaml"
 require "rexml/document"
@@ -5,26 +7,30 @@ require "rexml/document"
 class TestBlog < Bridgetown::Test
   # Every post in src/_posts, newest first, read from the files so the tests follow the content.
   POSTS = Dir[File.expand_path("../src/_posts/*.md", __dir__)].map do |path|
-    front = YAML.safe_load(File.read(path)[/\A---\n(.*?)\n---/m, 1], permitted_classes: [Date, Time])
-    slug = File.basename(path, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
+    front = YAML.safe_load(File.read(path)[%r{\A---\n(.*?)\n---}m, 1],
+                           permitted_classes: [Date, Time])
+    slug = File.basename(path, ".md").sub(%r{\A\d{4}-\d{2}-\d{2}-}, "")
     { title: front["title"], date: File.basename(path)[0, 10], url: "/posts/#{slug}/" }
-  end.sort_by { _1[:date] }.reverse.freeze
+  end.sort_by { it[:date] }.reverse.freeze
 
   describe "home page" do
     it "has one h1" do
       html get "/"
+
       expect(document.query_selector_all("h1").size).must_equal 1
     end
 
     it "lists every post, newest first" do
       html get "/"
       links = document.query_selector_all(".post-list h3 a")
-      expect(links.map { _1["href"] }).must_equal POSTS.map { _1[:url] }
-      expect(links.map { _1.text.strip }).must_equal POSTS.map { _1[:title] }
+
+      expect(links.map { it["href"] }).must_equal(POSTS.map { it[:url] })
+      expect(links.map { it.text.strip }).must_equal(POSTS.map { it[:title] })
     end
 
     it "marks Posts as the current page in the nav" do
       html get "/"
+
       expect(document.query_selector("nav a[aria-current='page']").text.strip).must_equal "Posts"
     end
   end
@@ -33,8 +39,10 @@ class TestBlog < Bridgetown::Test
     it "each have the post's title as the one h1, its date and a link back" do
       POSTS.each do |post|
         html get post[:url]
+
         expect(last_response.status).must_equal 200
         h1s = document.query_selector_all("h1")
+
         expect(h1s.size).must_equal 1
         expect(h1s.first.text.strip).must_equal post[:title]
         expect(document.query_selector("article time")["datetime"]).must_equal post[:date]
@@ -47,8 +55,10 @@ class TestBlog < Bridgetown::Test
     { "/about/" => "About", "/now/" => "Now" }.each do |url, title|
       it "#{url} has its title as the one h1 and is current in the nav" do
         html get url
+
         expect(last_response.status).must_equal 200
         h1s = document.query_selector_all("h1")
+
         expect(h1s.size).must_equal 1
         expect(h1s.first.text.strip).must_equal title
         expect(document.query_selector("nav a[aria-current='page']").text.strip).must_equal title
@@ -57,11 +67,15 @@ class TestBlog < Bridgetown::Test
 
     it "the now page says when it was last updated" do
       html get "/now/"
-      expect(document.query_selector(".prose time, article time")["datetime"]).must_match(/\A\d{4}-\d{2}-\d{2}\z/)
+
+      updated = document.query_selector(".prose time, article time")["datetime"]
+
+      expect(updated).must_match(%r{\A\d{4}-\d{2}-\d{2}\z})
     end
 
     it "the about page has no leftover template text" do
       html get "/about/"
+
       expect(document.query_selector("main").text).wont_include "Bridgetown site template"
     end
   end
@@ -69,20 +83,27 @@ class TestBlog < Bridgetown::Test
   describe "feed" do
     it "is an Atom feed with every post, newest first, each id its permanent URL" do
       get "/feed.xml"
+
       expect(last_response.status).must_equal 200
       feed = REXML::Document.new(last_response.body)
+
       expect(feed.root.name).must_equal "feed"
       entries = feed.root.get_elements("entry")
-      expect(entries.map { _1.elements["title"].text }).must_equal POSTS.map { _1[:title] }
-      urls = POSTS.map { "https://knightoftheoldcode.dev#{_1[:url]}" }
-      expect(entries.map { _1.elements["id"].text }).must_equal urls
-      expect(entries.map { _1.elements["link[@rel='alternate']"].attributes["href"] }).must_equal urls
+
+      expect(entries.map { it.elements["title"].text }).must_equal(POSTS.map { it[:title] })
+      urls = POSTS.map { "https://knightoftheoldcode.dev#{it[:url]}" }
+
+      expect(entries.map { it.elements["id"].text }).must_equal urls
+      links = entries.map { it.elements["link[@rel='alternate']"].attributes["href"] }
+
+      expect(links).must_equal urls
     end
 
     it "is linked from the head and the footer of every page" do
-      ["/", "/about/", "/now/", *POSTS.map { _1[:url] }].each do |url|
+      ["/", "/about/", "/now/", *POSTS.map { it[:url] }].each do |url|
         html get url
         link = document.query_selector("head link[rel='alternate'][type='application/atom+xml']")
+
         expect(link["href"]).must_equal "https://knightoftheoldcode.dev/feed.xml"
         expect(document.query_selector("footer a[href='/feed.xml']")).wont_be_nil
       end

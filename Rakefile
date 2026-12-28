@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "bridgetown"
 
 Bridgetown.load_tasks
@@ -9,7 +11,7 @@ task default: :deploy
 # Standard set of tasks, which you can customize if you wish:
 #
 desc "Build the Bridgetown site for deployment"
-task :deploy => [:clean, "frontend:build"] do
+task deploy: [:clean, "frontend:build"] do
   Bridgetown::Commands::Build.start
 end
 
@@ -29,6 +31,12 @@ task :clean do
   Bridgetown::Commands::Clean.start
 end
 
+desc "Lint and check formatting: Ruby (RuboCop), then JS, CSS and JSON (Biome)"
+task :lint do
+  sh "bundle exec rubocop"
+  sh "npm run lint"
+end
+
 namespace :frontend do
   desc "Build the frontend with esbuild for deployment"
   task :build do
@@ -39,6 +47,7 @@ namespace :frontend do
   task :dev do
     sh "npm run esbuild-dev"
   rescue Interrupt
+    # Ctrl-C is how you stop the watcher
   end
 end
 

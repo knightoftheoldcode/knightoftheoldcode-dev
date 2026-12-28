@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Welcome to Bridgetown!
 #
 # This configuration file is for settings which affect your whole site.
@@ -14,7 +16,7 @@
 # For reloadable site metadata like title, SEO description, social media
 # handles, etc., take a look at `src/_data/site_metadata.yml`
 
-Bridgetown.configure do |config|
+Bridgetown.configure do |_config|
   # The base hostname & protocol for your site, e.g. https://example.com
   # Absolute links (the feed, canonical URLs) use it; page links stay relative.
   url "https://knightoftheoldcode.dev"
@@ -114,5 +116,5 @@ Bridgetown.configure do |config|
   # For more documentation on how to configure your site using this initializers file,
   # visit: https://edge.bridgetownrb.com/docs/configuration/initializers/
   init :"bridgetown-seo-tag"
-  init :"bridgetown-feed" 
+  init :"bridgetown-feed"
 end

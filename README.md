@@ -36,13 +36,15 @@ Other commands:
 ```sh
 bin/bridgetown deploy   # production build into output/
 bin/bridgetown test     # build the site and run the Minitest suite in test/
+bin/bridgetown lint     # RuboCop for Ruby, Biome for JS, CSS and JSON
+bundle exec rubocop -a && npx biome check --write .   # fix what can be fixed safely
 ```
 
 If a command runs the wrong Ruby, check `ruby -v` in the repo folder. Scripts and non-interactive shells can pick up the system Ruby; `mise exec -- bin/bridgetown start` uses the pinned one.
 
 ## Deploys
 
-GitHub Actions (`.github/workflows/site.yml`) builds and tests every push and pull request, then uploads the build to Cloudflare Pages:
+GitHub Actions (`.github/workflows/site.yml`) lints, builds and tests every pull request and every push to `main`, and scans the whole git history for secrets with [gitleaks](https://github.com/gitleaks/gitleaks). If all of that passes, it uploads the build to Cloudflare Pages:
 
 - **Pull requests** get a preview deploy. Its URL lands in one PR comment that is edited on each push. Previews are public to anyone with the link; Cloudflare marks them `noindex`. PRs from forks build and test but don't deploy, so they never see the secrets.
 - **Merges to `main`** deploy to production at https://knightoftheoldcode.dev.

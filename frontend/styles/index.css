@@ -50,9 +50,15 @@
   }
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -61,18 +67,35 @@ body {
   font: var(--text-body) / var(--leading-body) var(--font-body);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-heading);
   color: var(--color-text-strong);
   line-height: var(--leading-heading);
   text-wrap: balance;
 }
-h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-4); }
-h2 { font-size: var(--text-xl); margin: var(--space-7) 0 var(--space-4); }
-h3 { font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-3); }
+h1 {
+  font-size: var(--text-2xl);
+  margin: 0 0 var(--space-4);
+}
+h2 {
+  font-size: var(--text-xl);
+  margin: var(--space-7) 0 var(--space-4);
+}
+h3 {
+  font-size: var(--text-lg);
+  margin: var(--space-6) 0 var(--space-3);
+}
 
-a { color: var(--color-accent-text); text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+a {
+  color: var(--color-accent-text);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
 
 .skip {
   position: absolute;
@@ -83,7 +106,9 @@ a { color: var(--color-accent-text); text-underline-offset: 3px; }
   border: 2px solid var(--color-accent-text);
   border-radius: var(--radius-md);
 }
-.skip:focus { top: var(--space-3); }
+.skip:focus {
+  top: var(--space-3);
+}
 
 /* One column width for header, main and footer, in rem so it doesn't change with each
    element's font (ch would). The text measure inside it stays --measure. */
@@ -93,10 +118,15 @@ a { color: var(--color-accent-text); text-underline-offset: 3px; }
   padding-left: var(--space-4);
   padding-right: var(--space-4);
 }
-.prose, .intro { max-width: var(--measure); }
+.prose,
+.intro {
+  max-width: var(--measure);
+}
 
 /* Header and footer */
-.site-header { border-bottom: 1px solid var(--color-line); }
+.site-header {
+  border-bottom: 1px solid var(--color-line);
+}
 .site-header .bar {
   display: flex;
   flex-wrap: wrap;
@@ -119,10 +149,17 @@ a { color: var(--color-accent-text); text-underline-offset: 3px; }
   padding: 0;
   list-style: none;
 }
-.site-header nav a { text-decoration: none; }
-.site-header nav a[aria-current="page"] { text-decoration: underline; }
+.site-header nav a {
+  text-decoration: none;
+}
+.site-header nav a[aria-current="page"] {
+  text-decoration: underline;
+}
 
-main { padding-top: var(--space-7); padding-bottom: var(--space-8); }
+main {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-8);
+}
 
 .site-footer {
   border-top: 1px solid var(--color-line);
@@ -130,18 +167,41 @@ main { padding-top: var(--space-7); padding-bottom: var(--space-8); }
   color: var(--color-text-muted);
   font: var(--text-sm) / var(--leading-body) var(--font-heading);
 }
-.site-footer p { margin: 0; }
+.site-footer p {
+  margin: 0;
+}
 
 /* Home page */
-.intro p { margin: 0 0 var(--space-3); }
-.tagline { color: var(--color-text-muted); font-style: italic; }
+.intro p {
+  margin: 0 0 var(--space-3);
+}
+.tagline {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
 
-.post-list { margin: 0; padding: 0; list-style: none; }
-.post-list li { padding: var(--space-5) 0; border-top: 1px solid var(--color-line); }
-.post-list h3 { margin: 0 0 var(--space-1); }
-.post-list h3 a { color: var(--color-text-strong); text-decoration: none; }
-.post-list h3 a:hover { text-decoration: underline; }
-.post-list p { margin: var(--space-2) 0 0; }
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.post-list li {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-line);
+}
+.post-list h3 {
+  margin: 0 0 var(--space-1);
+}
+.post-list h3 a {
+  color: var(--color-text-strong);
+  text-decoration: none;
+}
+.post-list h3 a:hover {
+  text-decoration: underline;
+}
+.post-list p {
+  margin: var(--space-2) 0 0;
+}
 
 .meta {
   margin: 0;
@@ -150,10 +210,17 @@ main { padding-top: var(--space-7); padding-bottom: var(--space-8); }
 }
 
 /* Posts and pages */
-.post-header { margin-bottom: var(--space-6); }
-.post-header h1 { margin-bottom: var(--space-2); }
+.post-header {
+  margin-bottom: var(--space-6);
+}
+.post-header h1 {
+  margin-bottom: var(--space-2);
+}
 
-.prose img { max-width: 100%; height: auto; }
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.9em;
