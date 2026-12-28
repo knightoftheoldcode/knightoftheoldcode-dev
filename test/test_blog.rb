@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "minitest_helper"
+require "json"
+require "time"
 require "yaml"
 require "rexml/document"
 require "tmpdir"
@@ -24,6 +26,11 @@ class TestBlog < Bridgetown::Test
       url = "/#{file.sub(%r{(\A|/)index\.html\z}, '\1')}"
       [url, Nokolexbor::HTML(File.read(File.join(ROOT, "output", file)))]
     end
+  end
+
+  # The pages meant for readers and search engines.
+  def visible_pages
+    built_pages.reject { |_, page| page.at_css("meta[name='robots'][content='noindex']") }
   end
 
   describe "home page" do
@@ -67,8 +74,7 @@ class TestBlog < Bridgetown::Test
   describe "share cards" do
     # Read from the build, so a new page is held to the rule without being listed here.
     it "gives every visible page a 1200 x 630 PNG and points the link preview at it" do
-      noindex = "meta[name='robots'][content='noindex']"
-      visible = built_pages.reject { |_, page| page.at_css(noindex) }
+      visible = visible_pages
 
       expect(visible.keys).must_include "/"
       visible.each do |url, page|
@@ -92,6 +98,77 @@ class TestBlog < Bridgetown::Test
     it "leaves out the style guide and the error pages" do
       %w[/style-guide/ /404.html /500.html].each do |url|
         expect(built_pages.fetch(url).at_css("meta[property='og:image']")).must_be_nil
+      end
+    end
+  end
+
+  describe "sitemap and robots.txt" do
+    it "lists every visible page in the sitemap, and nothing else, with the date it changed" do
+      sitemap = REXML::Document.new(File.read(File.join(ROOT, "output/sitemap.xml")))
+      entries = sitemap.root.get_elements("url")
+      urls = visible_pages.keys.map { "https://knightoftheoldcode.dev#{it}" }
+
+      expect(entries.map { it.elements["loc"].text }.sort).must_equal urls.sort
+      entries.each do |entry|
+        expect(Time.iso8601(entry.elements["lastmod"].text)).must_be :<=, Time.now
+      end
+    end
+
+    it "points robots.txt at the sitemap" do
+      robots = File.read(File.join(ROOT, "output/robots.txt"))
+
+      expect(robots).must_include "Sitemap: https://knightoftheoldcode.dev/sitemap.xml"
+      expect(robots).wont_include "Disallow"
+    end
+  end
+
+  describe "titles, descriptions and headings" do
+    it "gives every visible page its own title and description, and its own canonical URL" do
+      heads = visible_pages.map do |url, page|
+        descriptions = page.css("meta[name='description']")
+
+        expect(descriptions.size).must_equal 1, url
+        expect(page.at_css("link[rel='canonical']")["href"])
+          .must_equal "https://knightoftheoldcode.dev#{url}"
+        [page.at_css("title").text, descriptions.first["content"]]
+      end
+
+      heads.transpose.each { |values| expect(values.uniq.size).must_equal values.size }
+    end
+
+    it "has one h1 on every page, and never skips a heading level" do
+      built_pages.each do |url, page|
+        levels = page.css("h1, h2, h3, h4, h5, h6").map { it.name[1].to_i }
+
+        expect(levels.count(1)).must_equal 1, url
+        expect(levels.first).must_equal 1, url
+        levels.each_cons(2) { |a, b| expect(b).must_be :<=, a + 1, url }
+      end
+    end
+  end
+
+  describe "page types" do
+    it "calls only posts articles" do
+      visible_pages.each do |url, page|
+        post = url.start_with?("/posts/")
+
+        expect(page.at_css("meta[property='og:type']")["content"])
+          .must_equal(post ? "article" : "website")
+        expect(page.css("meta[property='article:published_time']").size).must_equal(post ? 1 : 0)
+      end
+    end
+
+    it "describes each page in structured data" do
+      types = visible_pages.to_h do |url, page|
+        data = JSON.parse(page.at_css("script[type='application/ld+json']").text)
+        [url, data["@graph"].first]
+      end
+
+      expect(types["/"]["@type"]).must_equal "WebSite"
+      expect(types["/about/"]["mainEntity"]["sameAs"]).wont_be_empty
+      POSTS.each do |post|
+        expect(types[post[:url]]["@type"]).must_equal "BlogPosting"
+        expect(types[post[:url]]["headline"]).must_equal post[:title]
       end
     end
   end

@@ -44,8 +44,6 @@ gem "falcon"
 # Or for faster parsing of HTML-only resources via Inspectors, use Nokolexbor:
 gem "nokolexbor", "~> 0.6"
 
-gem "bridgetown-seo-tag", "~> 7.0"
-
 group :test do
   gem "minitest"
   gem "minitest-reporters"

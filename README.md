@@ -108,6 +108,10 @@ There is nothing to make by hand. The build draws each card (`plugins/builders/s
 
 To use another picture, set `image` in the page's front matter. Text too long for the card stops the build.
 
+### Search engines
+
+The build writes `sitemap.xml` (`src/sitemap.erb`) with every visible page, by the same rule as the share cards. Each page's date is the last commit that touched its file, so the build needs the whole git history, not a shallow clone. The titles, descriptions, link preview tags and structured data are in `src/_partials/_head.erb` and `plugins/builders/search.rb`. Give every page its own `title` and `description`: a test fails if two visible pages share one.
+
 ## Fonts
 
 The brand's typefaces are Equity, Concourse and Triplicate, licensed from MB Type. They aren't on the site yet, and their files will never be in this repo. Until then the site uses free stand-ins, served from its own domain: Source Serif 4, Source Sans 3 and Courier Prime, from the [Fontsource](https://fontsource.org) npm packages (SIL Open Font License).

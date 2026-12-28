@@ -6,3 +6,8 @@ description: >-
   A seasoned engineer, 30 years in, showing how the old craft and the new AI tools fit together.
 repo: https://github.com/knightoftheoldcode/knightoftheoldcode-dev
 author: Curtis Spendlove
+# Official profiles, for the structured data (sameAs).
+profiles:
+  - https://github.com/knightoftheoldcode
+  - https://github.com/curtisspendlove
+  - https://www.linkedin.com/in/curtisspendlove/
