@@ -23,7 +23,7 @@ A plain blog on [Bridgetown](https://www.bridgetownrb.com) 2.2.2: the home page 
 
 ## Run it locally
 
-You need Ruby and Node at the versions in `.ruby-version` and `.node-version`, and any Python 3 for one test. With [mise](https://mise.jdx.dev), `mise install` in the repo folder sets up both.
+You need Ruby and Node at the versions in `.ruby-version` and `.node-version`, any Python 3 for one test, and Chrome for builds, which draw the share cards with it (`bin/bridgetown start` doesn't need it). Set `CHROME_PATH` to use another Chromium. With [mise](https://mise.jdx.dev), `mise install` in the repo folder sets up both.
 
 ```sh
 bundle install
@@ -91,6 +91,10 @@ puts "hello"
 ````
 
 Callouts are `.field-note` (a tip), `.gotcha` (a trap) and `.quest-log` (links to a series). A code block without `data-file` shows its language.
+
+### Share cards
+
+Each post gets a card for link previews: its title, first category and the mark, at `/posts/<slug>/card.png`. The build draws it (`plugins/builders/share_cards.rb` and `scripts/share-cards.js`), so there is nothing to make by hand. To use another picture, set `image` in the post's front matter. A title too long for the card stops the build.
 
 ## Fonts
 
