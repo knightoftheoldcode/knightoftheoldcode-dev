@@ -1,0 +1,14 @@
+---
+permalink: /sitemap.xml
+layout: none
+noindex: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<% visible_pages.each do |page| %>
+  <url>
+    <loc><%= page.absolute_url %></loc>
+    <lastmod><%= last_changed(page).iso8601 %></lastmod>
+  </url>
+<% end %>
+</urlset>
