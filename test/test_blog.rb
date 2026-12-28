@@ -13,7 +13,8 @@ class TestBlog < Bridgetown::Test
     front = YAML.safe_load(File.read(path)[%r{\A---\n(.*?)\n---}m, 1],
                            permitted_classes: [Date, Time])
     slug = File.basename(path, ".md").sub(%r{\A\d{4}-\d{2}-\d{2}-}, "")
-    { title: front["title"], date: File.basename(path)[0, 10], url: "/posts/#{slug}/" }
+    date = File.basename(path)[0, 10]
+    { title: front["title"], image: front["image"], date:, url: "/posts/#{slug}/" }
   end.sort_by { it[:date] }.reverse.freeze
 
   describe "home page" do
@@ -50,6 +51,24 @@ class TestBlog < Bridgetown::Test
         expect(h1s.first.text.strip).must_equal post[:title]
         expect(document.query_selector("article time")["datetime"]).must_equal post[:date]
         expect(document.query_selector(".back a")["href"]).must_equal "/"
+      end
+    end
+  end
+
+  describe "share cards" do
+    it "gives each post a 1200 x 630 PNG and points the link preview at it" do
+      POSTS.reject { it[:image] }.each do |post|
+        html get post[:url]
+        meta = ->(name) { document.query_selector("meta[property='#{name}']")["content"] }
+
+        expect(meta["og:image"]).must_equal "https://knightoftheoldcode.dev#{post[:url]}card.png"
+        expect(meta["og:image:alt"]).must_include post[:title]
+
+        png = File.binread(File.join(ROOT, "output", post[:url], "card.png"))
+
+        expect(png[1, 3]).must_equal "PNG"
+        expect(png[16, 8].unpack("N2")).must_equal [1200, 630]
+        expect([meta["og:image:width"], meta["og:image:height"]]).must_equal %w[1200 630]
       end
     end
   end
