@@ -1,0 +1,31 @@
+name: external links
+
+# Other sites break on their own schedule, so this runs weekly instead of blocking PRs.
+# A failed run emails whoever last changed the schedule.
+on:
+  schedule:
+    - cron: "17 14 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    env:
+      BRIDGETOWN_ENV: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          bundler-cache: true # reads .ruby-version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: bin/bridgetown deploy
+      - run: checks/links.sh --external

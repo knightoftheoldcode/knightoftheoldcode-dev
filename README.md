@@ -38,18 +38,25 @@ bin/bridgetown deploy   # production build into output/
 bin/bridgetown test     # build the site and run the Minitest suite in test/
 bin/bridgetown lint     # RuboCop for Ruby, Biome for JS, CSS and JSON
 bundle exec rubocop -a && npx biome check --write .   # fix what can be fixed safely
+
+# These check the last production build in output/, so run deploy first
+npm run check:accessibility   # axe and keyboard checks on every page (needs Chrome)
+npm run check:links           # links within the site; add -- --external for the rest
+npm run check:performance     # Lighthouse scores and page weight (needs Chrome)
 ```
 
 If a command runs the wrong Ruby, check `ruby -v` in the repo folder. Scripts and non-interactive shells can pick up the system Ruby; `mise exec -- bin/bridgetown start` uses the pinned one.
 
 ## Deploys
 
-GitHub Actions (`.github/workflows/site.yml`) lints, builds and tests every pull request and every push to `main`, and scans the whole git history for secrets with [gitleaks](https://github.com/gitleaks/gitleaks). If all of that passes, it uploads the build to Cloudflare Pages:
+GitHub Actions (`.github/workflows/site.yml`) lints, builds and tests every pull request and every push to `main`, and scans the whole git history for secrets with [gitleaks](https://github.com/gitleaks/gitleaks). Then it checks the built pages: accessibility (WCAG 2.2 AA), links, and a performance budget (the scripts and limits are in `checks/`). If all of that passes, it uploads the build to Cloudflare Pages:
 
 - **Pull requests** get a preview deploy. Its URL lands in one PR comment that is edited on each push. Previews are public to anyone with the link; Cloudflare marks them `noindex`. PRs from forks build and test but don't deploy, so they never see the secrets.
 - **Merges to `main`** deploy to production at https://knightoftheoldcode.dev.
 
 The Cloudflare API token and account ID live only in the repo's Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Until they are set, the deploy job skips the upload and the check stays green. The Pages project, domain and DNS are managed with Terraform in a separate infrastructure repo.
+
+Links to other sites are checked weekly instead (`.github/workflows/external-links.yml`), so a site that is down never blocks a deploy.
 
 ### Rolling back
 
