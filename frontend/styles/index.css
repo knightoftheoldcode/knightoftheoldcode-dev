@@ -1,54 +1,9 @@
-/* Plain v0 styles for knightoftheoldcode.dev.
-   The variables use the KotOC token names (tokens.css, brand restyle #25) with plain gray
-   values and system fonts for now. The restyle replaces the :root blocks with the tokens;
-   the rules below stay. */
+/* Styles for knightoftheoldcode.dev. Colors, type, space and motion all come from the brand
+   tokens (brand/tokens); add a value there before writing one here. */
 
-:root {
-  --color-ground: #ffffff;
-  --color-surface: #f4f4f4;
-  --color-line: #d4d4d4;
-  --color-text-body: #2b2b2b;
-  --color-text-strong: #111111;
-  --color-text-muted: #5c5c5c;
-  --color-accent-text: #1f4fb5;
-  --color-code-ground: #f4f4f4;
-
-  --font-body: Georgia, "Times New Roman", serif;
-  --font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-  --text-sm: 0.889rem;
-  --text-body: 1.125rem;
-  --text-lg: 1.406rem;
-  --text-xl: 1.758rem;
-  --text-2xl: 2.197rem;
-  --leading-body: 1.6;
-  --leading-heading: 1.25;
-  --measure: 68ch;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --radius-md: 4px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-ground: #161616;
-    --color-surface: #222222;
-    --color-line: #3a3a3a;
-    --color-text-body: #dcdcdc;
-    --color-text-strong: #f5f5f5;
-    --color-text-muted: #a3a3a3;
-    --color-accent-text: #8fb3ff;
-    --color-code-ground: #222222;
-  }
-}
+@import "../../brand/tokens/tokens.css";
+@import "./fonts.css";
+@import "./syntax-highlighting.css";
 
 *,
 *::before,
@@ -88,13 +43,24 @@ h3 {
   margin: var(--space-6) 0 var(--space-3);
 }
 
+/* Underlines thicken on hover. The motion tokens are 0ms under prefers-reduced-motion. */
 a {
   color: var(--color-accent-text);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  transition: text-decoration-thickness var(--motion-fast) var(--motion-ease);
+}
+a:hover {
+  text-decoration-thickness: 3px;
 }
 :focus-visible {
-  outline: 2px solid var(--color-accent-text);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ground);
 }
 
 .skip {
@@ -110,6 +76,16 @@ a {
   top: var(--space-3);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* One column width for header, main and footer, in rem so it doesn't change with each
    element's font (ch would). The text measure inside it stays --measure. */
 .wrap {
@@ -123,37 +99,96 @@ a {
   max-width: var(--measure);
 }
 
-/* Header and footer */
+/* Header: the mark and name, the links, then a prompt line showing the page as a command */
 .site-header {
+  border-top: 4px solid var(--color-accent);
   border-bottom: 1px solid var(--color-line);
 }
 .site-header .bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
-  font-family: var(--font-heading);
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-5);
 }
 .brand {
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
   color: var(--color-text-strong);
   text-decoration: none;
 }
-.site-header ul {
+.brand svg {
+  flex: none;
+  width: 1.5rem;
+  height: auto;
+  color: var(--color-accent);
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+.menu {
   display: flex;
   gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
+  font-family: var(--font-mono);
 }
-.site-header nav a {
+.menu a {
+  display: block;
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-soft);
   text-decoration: none;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
 }
-.site-header nav a[aria-current="page"] {
-  text-decoration: underline;
+.menu a:hover {
+  color: var(--color-text-strong);
+  border-color: var(--color-line);
+}
+.menu a[aria-current="page"] {
+  color: var(--color-accent-text);
+  border-color: var(--color-accent);
+}
+.prompt {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  color: var(--color-text-body);
+  font: var(--text-sm) / var(--leading-code) var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.prompt .path {
+  color: var(--color-text-muted);
+}
+/* The one blinking cursor, on the home page. Four blinks, then it rests: anything that moves
+   for more than five seconds needs a pause button (WCAG 2.2.2). */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  background: var(--color-accent);
+  vertical-align: text-bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand:hover svg {
+    transform: translateY(-2px);
+  }
+  .cursor {
+    animation: blink var(--motion-cursor-blink) steps(1) 4;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 main {
@@ -165,14 +200,13 @@ main {
   border-top: 1px solid var(--color-line);
   padding: var(--space-5) 0;
   color: var(--color-text-muted);
-  font: var(--text-sm) / var(--leading-body) var(--font-heading);
+  font: var(--text-sm) / var(--leading-body) var(--font-mono);
 }
 .site-footer p {
   margin: 0;
 }
 .site-footer .build-log {
-  margin-top: var(--space-3);
-  font-family: var(--font-mono);
+  margin-top: var(--space-2);
 }
 
 /* Home page */
@@ -196,11 +230,12 @@ main {
 .post-list h3 {
   margin: 0 0 var(--space-1);
 }
-.post-list h3 a {
+.post-link {
   color: var(--color-text-strong);
   text-decoration: none;
 }
-.post-list h3 a:hover {
+.post-link:hover {
+  color: var(--color-accent-text);
   text-decoration: underline;
 }
 .post-list p {
@@ -218,7 +253,9 @@ main {
   margin-bottom: var(--space-6);
 }
 .post-header h1 {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
 }
 
 .prose img {
@@ -227,25 +264,98 @@ main {
 }
 .prose code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.95em;
 }
-.prose pre {
-  overflow-x: auto;
-  padding: var(--space-4);
+.prose :not(pre) > code {
+  padding: 0.1em 0.3em;
   background: var(--color-code-ground);
-  border-radius: var(--radius-md);
-  line-height: 1.5;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+.prose li::marker {
+  color: var(--color-text-muted);
 }
 .prose blockquote {
   margin: var(--space-5) 0;
   padding-left: var(--space-4);
   border-left: 3px solid var(--color-line);
-  color: var(--color-text-muted);
+  color: var(--color-text-soft);
+}
+
+/* Code blocks. plugins/builders/code_blocks.rb adds the bar with the file name, and
+   frontend/javascript/copy-code.js adds the copy button. */
+.code-block {
+  margin: var(--space-5) 0;
+  background: var(--color-code-ground);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 2.25rem;
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-text-soft);
+  font: var(--text-sm) / var(--leading-code) var(--font-mono);
+}
+.code-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.code-block pre {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-size: 1rem;
+  line-height: var(--leading-code);
+}
+.copy {
+  flex: none;
+  min-height: 1.5rem;
+  padding: 0 var(--space-2);
+  background: none;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-body);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+.copy:hover {
+  border-color: var(--color-accent);
+}
+
+/* Callouts: field notes (tips), gotchas (warnings) and quest logs (links in a series).
+   plugins/builders/callouts.rb makes them from block quotes. */
+.callout {
+  --callout: var(--color-accent-text);
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-left: 3px solid var(--callout);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.callout.gotcha {
+  --callout: var(--color-warning);
+}
+.callout.quest-log {
+  --callout: var(--color-text-muted);
+}
+.callout > * {
+  margin: var(--space-3) 0 0;
+}
+.callout > .callout-label {
+  margin: 0;
+  color: var(--callout);
+  font: var(--weight-bold) var(--text-sm) / var(--leading-heading) var(--font-heading);
 }
 
 .back {
   margin-top: var(--space-7);
-  font-family: var(--font-heading);
+  font-family: var(--font-mono);
 }
 
 hr {

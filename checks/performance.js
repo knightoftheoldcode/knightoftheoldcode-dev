@@ -8,7 +8,7 @@ import { pages, serve } from "./site.js"
 
 const RUNS = 3
 const MIN_SCORES = { performance: 95, accessibility: 100, "best-practices": 100, seo: 100 }
-const MAX_KB = 100 // everything the page loads; raise it on purpose, in a PR
+const MAX_KB = 120 // everything the page loads, about 80 of it fonts; raise it on purpose, in a PR
 const MAX_CLS = 0.05
 
 const newestPost = pages().findLast((path) => path.startsWith("/posts/"))

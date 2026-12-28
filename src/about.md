@@ -18,7 +18,7 @@ It's written for fellow engineers, and for developers learning to work with AI. 
 
 ## Built in public
 
-This site is built in the open, from the first commit. The [repo](<%= site.metadata.repo %>) has the issues, the pull requests, the CI runs and the mistakes, and its README explains how the work gets done. The plain look is on purpose for now; the brand comes next, and that gets built in public too.
+This site is built in the open, from the first commit. The [repo](<%= site.metadata.repo %>) has the issues, the pull requests, the CI runs and the mistakes, and its README explains how the work gets done. The brand is in there too: the mark and the colors are built by small scripts you can read and run.
 
 ## Find me
 

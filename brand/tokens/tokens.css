@@ -1,0 +1,141 @@
+/* Knight of the Old Code tokens. Built by build-tokens.py; do not edit by hand. */
+:root {
+  color-scheme: dark light;
+  --font-heading: "Concourse", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Equity", "Source Serif 4", Georgia, serif;
+  --font-mono: "Triplicate", "Courier Prime", ui-monospace, monospace;
+  --text-xs: 0.79rem;
+  --text-sm: 0.889rem;
+  --text-body: 1.125rem;
+  --text-lg: 1.406rem;
+  --text-xl: 1.758rem;
+  --text-2xl: 2.197rem;
+  --text-3xl: 2.747rem;
+  --leading-tight: 1.15;
+  --leading-heading: 1.25;
+  --leading-body: 1.6;
+  --leading-code: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --measure: 68ch;
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 999px;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-cursor-blink: 1060ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+:root, [data-theme="dark"] {
+  --color-ground: #15171a;
+  --color-surface: #1e2125;
+  --color-line: #33373d;
+  --color-control-border: #646b74;
+  --color-code-ground: #101215;
+  --color-text-strong: #f2f4f5;
+  --color-text-body: #d6dadf;
+  --color-text-soft: #a7aeb6;
+  --color-text-muted: #878f98;
+  --color-accent: #ffb000;
+  --color-accent-text: #ffbf3a;
+  --color-good: #5fbf7f;
+  --color-warning: #ff8a3d;
+  --color-error: #f06a6a;
+  --color-data-1: #ffb000;
+  --color-data-2: #87b1fd;
+  --color-data-3: #d94f8c;
+  --color-data-4: #0a9cbc;
+  --color-data-5: #9163d5;
+  --color-data-6: #7a8189;
+  --color-seq-1: #453b2d;
+  --color-seq-2: #705731;
+  --color-seq-3: #9d7330;
+  --color-seq-4: #cd9127;
+  --color-seq-5: #ffb000;
+  --color-div-1: #87b1fd;
+  --color-div-2: #5f769d;
+  --color-div-3: #3a3f46;
+  --color-div-4: #987745;
+  --color-div-5: #ffb000;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-ground: #f3f4f2;
+    --color-surface: #ffffff;
+    --color-line: #d9dcdf;
+    --color-control-border: #787f88;
+    --color-code-ground: #eceeeb;
+    --color-text-strong: #121417;
+    --color-text-body: #2c3137;
+    --color-text-soft: #4e555d;
+    --color-text-muted: #626a74;
+    --color-accent: #b87300;
+    --color-accent-text: #8f5400;
+    --color-good: #1f7a45;
+    --color-warning: #ad500a;
+    --color-error: #c0262d;
+    --color-data-1: #b87300;
+    --color-data-2: #013191;
+    --color-data-3: #d0306e;
+    --color-data-4: #158eab;
+    --color-data-5: #9163d5;
+    --color-data-6: #373e45;
+    --color-seq-1: #f2e3d3;
+    --color-seq-2: #e4c7a7;
+    --color-seq-3: #d6ab7c;
+    --color-seq-4: #c78f4d;
+    --color-seq-5: #b87300;
+    --color-div-1: #013191;
+    --color-div-2: #6b88bc;
+    --color-div-3: #d9dcdf;
+    --color-div-4: #cba883;
+    --color-div-5: #b87300;
+  }
+}
+[data-theme="light"] {
+  --color-ground: #f3f4f2;
+  --color-surface: #ffffff;
+  --color-line: #d9dcdf;
+  --color-control-border: #787f88;
+  --color-code-ground: #eceeeb;
+  --color-text-strong: #121417;
+  --color-text-body: #2c3137;
+  --color-text-soft: #4e555d;
+  --color-text-muted: #626a74;
+  --color-accent: #b87300;
+  --color-accent-text: #8f5400;
+  --color-good: #1f7a45;
+  --color-warning: #ad500a;
+  --color-error: #c0262d;
+  --color-data-1: #b87300;
+  --color-data-2: #013191;
+  --color-data-3: #d0306e;
+  --color-data-4: #158eab;
+  --color-data-5: #9163d5;
+  --color-data-6: #373e45;
+  --color-seq-1: #f2e3d3;
+  --color-seq-2: #e4c7a7;
+  --color-seq-3: #d6ab7c;
+  --color-seq-4: #c78f4d;
+  --color-seq-5: #b87300;
+  --color-div-1: #013191;
+  --color-div-2: #6b88bc;
+  --color-div-3: #d9dcdf;
+  --color-div-4: #cba883;
+  --color-div-5: #b87300;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-base: 0ms; }
+}
