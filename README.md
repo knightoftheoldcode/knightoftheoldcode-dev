@@ -56,6 +56,8 @@ GitHub Actions (`.github/workflows/site.yml`) lints, builds and tests every pull
 
 The Cloudflare API token and account ID live only in the repo's Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Until they are set, the deploy job skips the upload and the check stays green. The Pages project, domain and DNS are managed with Terraform in a separate infrastructure repo.
 
+The build log in the footer comes from the same run: how long the build took, the lowest Lighthouse score of any category on the pages checked, and the count of production deploys that worked (previews say `preview`). The deploy job fills the numbers in with `scripts/build-log.js`, and stops if one is missing. Local builds leave the line out.
+
 Links to other sites are checked weekly instead (`.github/workflows/external-links.yml`), so a site that is down never blocks a deploy.
 
 `main` is protected: changes land by pull request once every check has passed, and force pushes are blocked. Dependabot opens version updates weekly (`.github/dependabot.yml`), and GitHub blocks pushes that contain a known kind of secret.

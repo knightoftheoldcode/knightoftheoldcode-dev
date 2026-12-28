@@ -170,6 +170,10 @@ main {
 .site-footer p {
   margin: 0;
 }
+.site-footer .build-log {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+}
 
 /* Home page */
 .intro p {
