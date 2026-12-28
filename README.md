@@ -76,6 +76,10 @@ Check afterwards: `curl -sI https://knightoftheoldcode.dev | head -1` returns 20
 - `python3 brand/tokens/build-tokens.py` writes `tokens.css` and `tokens.json`: colors for both themes, type, space and motion. It fails if a color pair is too low in contrast. The site's CSS imports `tokens.css`.
 - `python3 brand/mark/build-mark.py` writes the shield mark, the avatars and the site icons. It needs `rsvg-convert`, ImageMagick and Pillow.
 
+### Post titles
+
+Write the `title` in a post's front matter in title case: "Building This Site in Public". The post page, home page list, feed, link previews and share card all show it as written. The URL comes from the file name, so changing a title doesn't move the post.
+
 ### Pieces for posts
 
 `/style-guide/` shows them all, and is there so the checks cover them. In Markdown:

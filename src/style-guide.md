@@ -34,7 +34,7 @@ It sits closer to the text it belongs to.
 
 > Links to the other posts in a series:
 >
-> 1. [Building this site in public](<%= relative_url '/posts/building-this-site-in-public/' %>)
+> 1. [Building This Site in Public](<%= relative_url '/posts/building-this-site-in-public/' %>)
 {: .quest-log}
 
 ## Code
