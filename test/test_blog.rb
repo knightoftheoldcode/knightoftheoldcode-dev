@@ -3,8 +3,11 @@
 require "minitest_helper"
 require "yaml"
 require "rexml/document"
+require "tmpdir"
 
 class TestBlog < Bridgetown::Test
+  ROOT = File.expand_path("..", __dir__)
+
   # Every post in src/_posts, newest first, read from the files so the tests follow the content.
   POSTS = Dir[File.expand_path("../src/_posts/*.md", __dir__)].map do |path|
     front = YAML.safe_load(File.read(path)[%r{\A---\n(.*?)\n---}m, 1],
@@ -77,6 +80,68 @@ class TestBlog < Bridgetown::Test
       html get "/about/"
 
       expect(document.query_selector("main").text).wont_include "Bridgetown site template"
+    end
+  end
+
+  describe "prompt line" do
+    it "shows the page as a command, with the cursor on the home page only" do
+      post = POSTS.first[:url]
+      commands = { "/" => "ls posts", "/about/" => "cat about", post => "cat #{post[1..-2]}" }
+
+      commands.each do |url, command|
+        html get url
+        prompt = document.query_selector(".prompt")
+
+        expect(prompt.text.strip).must_equal "~/kotoc $ #{command}"
+        expect(prompt.query_selector_all(".cursor").size).must_equal(url == "/" ? 1 : 0)
+      end
+    end
+  end
+
+  describe "style guide" do
+    it "labels every callout" do
+      html get "/style-guide/"
+      labels = document.query_selector_all(".callout[role='note'] > .callout-label")
+
+      expect(labels.map(&:text)).must_equal ["Field note", "Gotcha", "Quest log"]
+      expect(document.query_selector(".callout.gotcha a")["href"]).must_equal "/about/"
+    end
+
+    it "names every code block by its file, or by its language" do
+      html get "/style-guide/"
+      names = document.query_selector_all(".code-block > .code-bar > .code-name")
+
+      expect(names.map(&:text)).must_equal ["lib/die.rb", "sh", "diff", "js"]
+    end
+
+    it "stays out of search engines" do
+      html get "/style-guide/"
+
+      expect(document.query_selector("meta[name='robots']")["content"]).must_equal "noindex"
+    end
+  end
+
+  describe "brand files" do
+    it "copies the icons into the build as real files" do
+      %w[favicon.ico favicon.svg apple-touch-icon.png].each do |name|
+        path = File.join(ROOT, "output", name)
+
+        expect(File.symlink?(path)).must_equal false
+        expect(File.binread(path)).must_equal File.binread(File.join(ROOT, "brand/mark", name))
+      end
+    end
+
+    it "has token files that match the script that builds them" do
+      Dir.mktmpdir do |dir|
+        script = File.join(ROOT, "brand/tokens/build-tokens.py")
+
+        expect(system("python3", script, dir, out: File::NULL)).must_equal true
+        %w[tokens.css tokens.json].each do |name|
+          committed = File.read(File.join(ROOT, "brand/tokens", name))
+
+          expect(File.read(File.join(dir, name))).must_equal committed
+        end
+      end
     end
   end
 

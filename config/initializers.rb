@@ -34,6 +34,9 @@ Bridgetown.configure do |_config|
   # Available options are `erb` (default), `serbea`, or `liquid`
   template_engine "erb"
 
+  # The parser behind inspect_html in plugins/builders: the one the tests already use.
+  html_inspector_parser "nokolexbor"
+
   # Other options you might want to investigate:
 
   # See list of timezone values here:

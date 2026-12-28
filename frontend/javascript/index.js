@@ -1,5 +1,5 @@
 import "$styles/index.css"
-import "$styles/syntax-highlighting.css"
+import "./copy-code.js"
 
 // Import all JavaScript & CSS files from src/_components
 // biome-ignore lint/correctness/noUnusedImports: the glob import is what bundles the files

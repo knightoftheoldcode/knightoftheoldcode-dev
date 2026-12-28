@@ -1,11 +1,12 @@
 // Runs axe on every built page against WCAG 2.2 A and AA, in light and dark, wide and narrow.
-// Also tabs through each page: the skip link comes first, focus reaches every link, and each
-// stop shows an outline. axe can't judge everything: reading order and wording need a person.
+// Also tabs through each page: the skip link comes first, focus reaches every link and
+// button, and each stop shows an outline. axe can't judge everything: reading order and wording need a person.
 import { AxeBuilder } from "@axe-core/playwright"
 import { chromium } from "playwright-core"
 import { pages, serve } from "./site.js"
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa", "best-practice"]
+const CONTROLS = "a[href], button"
 const VIEWS = [
   { colorScheme: "light", viewport: { width: 1280, height: 800 } },
   { colorScheme: "dark", viewport: { width: 1280, height: 800 } },
@@ -28,30 +29,31 @@ async function overflowProblems(page) {
 
 async function keyboardProblems(page) {
   const problems = []
-  const links = await page.locator("a[href]").count()
+  const controls = await page.locator(CONTROLS).count()
   const reached = new Set()
-  for (let stop = 0; stop < links; stop++) {
+  for (let stop = 0; stop < controls; stop++) {
     await page.keyboard.press("Tab")
-    const focus = await page.evaluate(() => {
+    const focus = await page.evaluate((selector) => {
       const el = document.activeElement
       const style = getComputedStyle(el)
       return {
-        index: [...document.querySelectorAll("a[href]")].indexOf(el),
+        index: [...document.querySelectorAll(selector)].indexOf(el),
         html: el.outerHTML.slice(0, 120),
         skip: el.matches(".skip"),
         outlined: style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) > 0,
         visible: el.getBoundingClientRect().bottom > 0,
       }
-    })
+    }, CONTROLS)
     if (stop === 0 && !focus.skip) problems.push(`keyboard: the skip link isn't first`)
     if (!focus.outlined) problems.push(`keyboard: no focus outline on ${focus.html}`)
     if (!focus.visible) problems.push(`keyboard: focus is off screen on ${focus.html}`)
-    // A scrollable code block is a stop too, and not a link, so it earns one more Tab.
+    // A scrollable code block is a stop too, and not a control, so it earns one more Tab.
     if (focus.index === -1 && focus.html.startsWith("<pre")) stop--
     reached.add(focus.index)
   }
   reached.delete(-1)
-  if (reached.size < links) problems.push(`keyboard: Tab reached ${reached.size} of ${links} links`)
+  if (reached.size < controls)
+    problems.push(`keyboard: Tab reached ${reached.size} of ${controls} links and buttons`)
   return problems
 }
 

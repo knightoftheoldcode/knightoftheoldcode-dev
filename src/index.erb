@@ -17,7 +17,7 @@ layout: default
     <ol class="post-list" reversed>
       <% posts.each do |post| %>
         <li>
-          <h3><a href="<%= post.relative_url %>"><%= post.data.title %></a></h3>
+          <h3><a class="post-link" href="<%= post.relative_url %>"><%= post.data.title %></a></h3>
           <p class="meta"><time datetime="<%= post.date.strftime("%Y-%m-%d") %>"><%= post.date.strftime("%B %-d, %Y") %></time></p>
           <% if post.data.description %>
             <p><%= post.data.description %></p>

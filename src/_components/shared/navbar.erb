@@ -1,12 +1,18 @@
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="<%= relative_url '/' %>"><%= @metadata.title %></a>
+    <a class="brand" href="<%= relative_url '/' %>">
+      <%# brand/mark/kotoc-mark-current.svg, inline so it takes the theme's color %>
+      <svg viewBox="0 0 76 104" width="24" height="33" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H76V44C76 74 58 92 38 104C18 92 0 74 0 44ZM14 20L38 44L14 68V54L24 44L14 34ZM43 58H63V68H43Z"/></svg>
+      <%= @metadata.title %>
+    </a>
     <nav aria-label="Main">
-      <ul>
+      <ul class="menu">
         <li><a href="<%= relative_url '/' %>"<% if @resource.relative_url == relative_url('/') %> aria-current="page"<% end %>>Posts</a></li>
         <li><a href="<%= relative_url '/about/' %>"<% if @resource.relative_url == relative_url('/about/') %> aria-current="page"<% end %>>About</a></li>
         <li><a href="<%= relative_url '/now/' %>"<% if @resource.relative_url == relative_url('/now/') %> aria-current="page"<% end %>>Now</a></li>
       </ul>
     </nav>
   </div>
+  <%# Decoration: it repeats the page's address, so screen readers skip it. %>
+  <p class="wrap prompt" aria-hidden="true"><span class="path">~/kotoc $</span> <%= command %><% if home? %> <span class="cursor"></span><% end %></p>
 </header>

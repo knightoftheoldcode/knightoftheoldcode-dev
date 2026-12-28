@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/kotoc-mark.svg">
-    <img src=".github/assets/kotoc-mark-light.svg" alt="Knight of the Old Code: a heater shield holding a terminal prompt" width="64">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/mark/kotoc-mark.svg">
+    <img src="brand/mark/kotoc-mark-light.svg" alt="Knight of the Old Code: a heater shield holding a terminal prompt" width="64">
   </picture>
 </p>
 
@@ -19,11 +19,11 @@ Built in public from the first commit. Work starts as a GitHub issue, and each p
 
 ## Status
 
-A plain blog on [Bridgetown](https://www.bridgetownrb.com) 2.2.2: the home page lists posts newest first, and each post has its own page at `/posts/<slug>/`. The styles are deliberately plain; the brand restyle comes after (#25).
+A plain blog on [Bridgetown](https://www.bridgetownrb.com) 2.2.2: the home page lists posts newest first, and each post has its own page at `/posts/<slug>/`. It wears the Knight of the Old Code brand, amber on slate, in light and dark.
 
 ## Run it locally
 
-You need Ruby and Node at the versions in `.ruby-version` and `.node-version`. With [mise](https://mise.jdx.dev), `mise install` in the repo folder sets up both.
+You need Ruby and Node at the versions in `.ruby-version` and `.node-version`, and any Python 3 for one test. With [mise](https://mise.jdx.dev), `mise install` in the repo folder sets up both.
 
 ```sh
 bundle install
@@ -69,9 +69,32 @@ Links to other sites are checked weekly instead (`.github/workflows/external-lin
 
 Check afterwards: `curl -sI https://knightoftheoldcode.dev | head -1` returns 200, and the page shows what you expect.
 
+## Brand
+
+`brand/` is the single source for the mark and the design tokens. Small scripts write the files, so change the script and rerun it, never the output:
+
+- `python3 brand/tokens/build-tokens.py` writes `tokens.css` and `tokens.json`: colors for both themes, type, space and motion. It fails if a color pair is too low in contrast. The site's CSS imports `tokens.css`.
+- `python3 brand/mark/build-mark.py` writes the shield mark, the avatars and the site icons. It needs `rsvg-convert`, ImageMagick and Pillow.
+
+### Pieces for posts
+
+`/style-guide/` shows them all, and is there so the checks cover them. In Markdown:
+
+````md
+> Check that the secret isn't empty first.
+{: .gotcha}
+
+```ruby
+puts "hello"
+```
+{: data-file="lib/hello.rb"}
+````
+
+Callouts are `.field-note` (a tip), `.gotcha` (a trap) and `.quest-log` (links to a series). A code block without `data-file` shows its language.
+
 ## Fonts
 
-The site uses licensed fonts from MB Type (Concourse, Equity, Triplicate). They are not in this repo. CI pulls them from a private store. Forks and local builds fall back to free stand-ins (Source Sans 3, Source Serif 4, Courier Prime), so the layout stays the same.
+The brand's typefaces are Equity, Concourse and Triplicate, licensed from MB Type. They aren't on the site yet, and their files will never be in this repo. Until then the site uses free stand-ins, served from its own domain: Source Serif 4, Source Sans 3 and Courier Prime, from the [Fontsource](https://fontsource.org) npm packages (SIL Open Font License).
 
 ## How this repo is built
 

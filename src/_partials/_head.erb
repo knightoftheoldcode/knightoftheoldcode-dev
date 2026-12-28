@@ -4,6 +4,14 @@
 <title><% if page_title.empty? || page_title == "Index" %><%= metadata.title %><% else %><%= page_title %> | <%= metadata.title %><% end %></title>
 <meta name="description" content="<%= strip_newlines(resource.data.description || metadata.description) %>" />
 <meta name="color-scheme" content="light dark" />
+<% if resource.data.noindex %><meta name="robots" content="noindex" /><% end %>
+<link rel="icon" href="<%= relative_url '/favicon.ico' %>" sizes="32x32" />
+<link rel="icon" href="<%= relative_url '/favicon.svg' %>" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="<%= relative_url '/apple-touch-icon.png' %>" />
+<%# The fonts at the top of every page, loaded early so text doesn't shift when they arrive. %>
+<% %w[source-serif-4/files/source-serif-4-latin-400-normal source-sans-3/files/source-sans-3-latin-700-normal courier-prime/files/courier-prime-latin-400-normal].each do |font| %>
+<link rel="preload" href="<%= asset_path "node_modules/@fontsource/#{font}.woff2" %>" as="font" type="font/woff2" crossorigin />
+<% end %>
 <link rel="stylesheet" href="<%= asset_path :css %>" />
 <script src="<%= asset_path :js %>" defer></script>
 <%= live_reload_dev_js %>
