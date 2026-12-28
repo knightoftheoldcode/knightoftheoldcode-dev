@@ -1,0 +1,27 @@
+# Bridgetown's own Ruby style, plus Minitest checks.
+plugins:
+  - rubocop-minitest
+require:
+  - rubocop-bridgetown
+inherit_gem:
+  rubocop-bridgetown: .rubocop.yml
+
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+  Exclude:
+    - bin/**/* # binstubs written by Bundler
+    - node_modules/**/*
+    - output/**/*
+    - tmp/**/*
+    - vendor/**/*
+
+# Bridgetown components set their own state and don't call super.
+Lint/MissingSuper:
+  Exclude:
+    - src/_components/**/*
+
+# The Roda route block stays a block, so routes can be added to it.
+Style/SymbolProc:
+  Exclude:
+    - server/roda_app.rb

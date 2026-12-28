@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 ####
 # Welcome to your project's Gemfile, used by Rubygems & Bundler.
 #
@@ -20,8 +22,8 @@ source "https://rubygems.org"
 # source "https://gem.coop"
 
 # Git-based sources:
-git_source(:github) { "https://github.com/#{_1}.git" }
-git_source(:codeberg) { "https://codeberg.org/#{_1}.git" }
+git_source(:github) { "https://github.com/#{it}.git" }
+git_source(:codeberg) { "https://codeberg.org/#{it}.git" }
 
 # If you need to upgrade/switch Bridgetown versions, change the line below
 # and then run `bundle update bridgetown`
@@ -35,7 +37,6 @@ gem "bridgetown", "~> 2.2.2"
 
 gem "falcon"
 
-
 # Uncomment to use the Inspectors API to manipulate the output
 # of your HTML or XML resources:
 # gem "nokogiri", "~> 1.18"
@@ -45,7 +46,6 @@ gem "nokolexbor", "~> 0.6"
 
 gem "bridgetown-seo-tag", "~> 7.0"
 
-
 group :test do
   gem "minitest"
   gem "minitest-reporters"
@@ -53,3 +53,9 @@ group :test do
 end
 
 gem "bridgetown-feed", "~> 4.0"
+
+group :development, :test do
+  gem "rubocop", "1.93.0", require: false
+  gem "rubocop-bridgetown", "0.7.0", require: false
+  gem "rubocop-minitest", "0.42.0", require: false
+end

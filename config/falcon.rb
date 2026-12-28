@@ -1,4 +1,3 @@
-#!/usr/bin/env falcon-host
 # frozen_string_literal: true
 
 # This file configures Falcon for production.
@@ -14,7 +13,7 @@ service "knightoftheoldcode-dev" do
 
   rackup_path \
     File.expand_path("config.ru", Pathname.new(root).join(".."))
-  port ENV.fetch("BRIDGETOWN_PORT") { 4000 }
+  port ENV.fetch("BRIDGETOWN_PORT", 4000)
 
   endpoint do
     Async::HTTP::Endpoint

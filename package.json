@@ -5,9 +5,11 @@
   "private": true,
   "scripts": {
     "esbuild": "node esbuild.config.js --minify",
-    "esbuild-dev": "node esbuild.config.js --watch"
+    "esbuild-dev": "node esbuild.config.js --watch",
+    "lint": "biome ci --error-on-warnings ."
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "esbuild": "^0.25.11",
     "postcss": "^8.5.6",
     "postcss-flexbugs-fixes": "^5.0.2",
