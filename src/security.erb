@@ -1,0 +1,11 @@
+---
+permalink: /.well-known/security.txt
+layout: none
+noindex: true
+# RFC 9116 asks for less than a year out. A test fails once this passes.
+expires: "2027-12-01T00:00:00Z"
+---
+Contact: https://github.com/knightoftheoldcode/knightoftheoldcode-dev/security/advisories/new
+Expires: <%= data.expires %>
+Preferred-Languages: en
+Canonical: <%= site.config.url %>/.well-known/security.txt

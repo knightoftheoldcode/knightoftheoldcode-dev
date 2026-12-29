@@ -122,6 +122,18 @@ class TestBlog < Bridgetown::Test
     end
   end
 
+  describe "security.txt" do
+    it "has a private way to report a problem and an expiry less than a year out" do
+      body = File.read(File.join(ROOT, "output/.well-known/security.txt"))
+      expires = Time.iso8601(body[%r{^Expires: (.+)$}, 1])
+
+      expect(body).must_match %r{^Contact: https://github\.com/.+/security/advisories/new$}
+      expect(body).must_include "Canonical: https://knightoftheoldcode.dev/.well-known/security.txt"
+      expect(expires).must_be :>, Time.now
+      expect(expires).must_be :<, Time.now + (365 * 86_400)
+    end
+  end
+
   describe "titles, descriptions and headings" do
     it "gives every visible page its own title and description, and its own canonical URL" do
       heads = visible_pages.map do |url, page|
