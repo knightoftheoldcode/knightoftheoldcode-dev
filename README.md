@@ -54,7 +54,7 @@ GitHub Actions (`.github/workflows/site.yml`) lints, builds and tests every pull
 - **Pull requests** get a preview deploy. Its URL lands in one PR comment that is edited on each push. Previews are public to anyone with the link; Cloudflare marks them `noindex`. PRs from forks build and test but don't deploy, so they never see the secrets.
 - **Merges to `main`** deploy to production at https://knightoftheoldcode.dev.
 
-The Cloudflare API token and account ID live only in the repo's Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Until they are set, the deploy job skips the upload and the check stays green. The Pages project, domain and DNS are managed with Terraform in a separate infrastructure repo.
+The Cloudflare API token and account ID live only in the repo's Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Both come from the Cloudflare dashboard: the token is an API token with only the Pages: Edit permission on this one account, and the ID is that account's. Running the site locally needs neither. Until they are set, the deploy job skips the upload and the check stays green. The Pages project, domain and DNS are managed with Terraform in a separate infrastructure repo.
 
 The build log in the footer comes from the same run: how long the build took, the lowest Lighthouse score of any category on the pages checked, and the count of production deploys that worked (previews say `preview`). The deploy job fills the numbers in with `scripts/build-log.js`, and stops if one is missing. Local builds leave the line out.
 
