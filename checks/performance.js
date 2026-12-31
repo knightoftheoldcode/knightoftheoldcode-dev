@@ -7,6 +7,7 @@ import lighthouse from "lighthouse"
 import { pages, serve } from "./site.js"
 
 const RUNS = 3
+const ATTEMPTS = 3 // tries per run, for when Lighthouse crashes before it can score the page
 const MIN_SCORES = { performance: 95, accessibility: 100, "best-practices": 100, seo: 100 }
 const MAX_KB = 120 // everything the page loads, about 80 of it fonts; raise it on purpose, in a PR
 const MAX_CLS = 0.05
@@ -16,6 +17,18 @@ const templates = ["/", "/about/", newestPost] // home, page and post layouts
 
 const median = (values) => values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)]
 
+// Chrome sometimes loses the page load's trace (NO_NAVSTART), which says nothing about the page.
+// Only a run with no result is tried again; a low score counts the first time.
+async function audit(path) {
+  for (let attempt = 1; ; attempt++) {
+    const { lhr } = await lighthouse(site.url + path, { port: chrome.port, logLevel: "error" })
+    if (!lhr.runtimeError) return lhr
+    const { code, message } = lhr.runtimeError
+    if (attempt === ATTEMPTS) throw new Error(`${path}: ${message}`)
+    console.log(`retry ${path}: Lighthouse crashed (${code}), attempt ${attempt} of ${ATTEMPTS}`)
+  }
+}
+
 const site = await serve()
 const chrome = await launch({ chromeFlags: ["--headless=new"] })
 let failed = false
@@ -23,11 +36,7 @@ let lowest = 100
 try {
   for (const path of templates) {
     const runs = []
-    for (let run = 0; run < RUNS; run++) {
-      const { lhr } = await lighthouse(site.url + path, { port: chrome.port, logLevel: "error" })
-      if (lhr.runtimeError) throw new Error(`${path}: ${lhr.runtimeError.message}`)
-      runs.push(lhr)
-    }
+    for (let run = 0; run < RUNS; run++) runs.push(await audit(path))
     const scores = Object.fromEntries(
       Object.keys(MIN_SCORES).map((category) => [
         category,
@@ -35,9 +44,9 @@ try {
       ]),
     )
     lowest = Math.min(lowest, ...Object.values(scores))
-    const audit = (id) => median(runs.map((lhr) => lhr.audits[id].numericValue))
-    const kb = Math.round(audit("total-byte-weight") / 102.4) / 10
-    const cls = audit("cumulative-layout-shift")
+    const measure = (id) => median(runs.map((lhr) => lhr.audits[id].numericValue))
+    const kb = Math.round(measure("total-byte-weight") / 102.4) / 10
+    const cls = measure("cumulative-layout-shift")
 
     const problems = Object.entries(MIN_SCORES)
       .filter(([category, min]) => scores[category] < min)
