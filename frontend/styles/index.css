@@ -400,8 +400,7 @@ hr {
 .resume .job h3 {
   margin-bottom: var(--space-2);
 }
-.resume .job h3 .meta,
-.resume .role-title .meta {
+.resume-meta {
   display: inline;
   margin-left: var(--space-2);
 }
