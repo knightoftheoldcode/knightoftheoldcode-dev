@@ -17,7 +17,7 @@ class TestHeaders < Bridgetown::Test
     end
 
     it "include the rest of the set" do
-      expect(HEADERS["Strict-Transport-Security"]).must_match %r{\Amax-age=\d+}
+      expect(HEADERS["Strict-Transport-Security"]).must_equal "max-age=31536000"
       expect(HEADERS["X-Content-Type-Options"]).must_equal "nosniff"
       %w[X-Frame-Options Referrer-Policy Permissions-Policy].each do |name|
         expect(HEADERS.keys).must_include name

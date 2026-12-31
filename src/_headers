@@ -3,8 +3,8 @@
 /*
   # Everything comes from this site: no other origins, no inline scripts or styles, no frames.
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
-  # The first step. Goes up to a day, a week, a month and a year; see the README.
-  Strict-Transport-Security: max-age=300
+  # A year. No includeSubDomains yet; see the README.
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
