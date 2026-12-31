@@ -1,6 +1,7 @@
 // Runs axe on every built page against WCAG 2.2 A and AA, in light and dark, wide and narrow.
 // Also tabs through each page: the skip link comes first, focus reaches every link and
-// button, and each stop shows an outline. axe can't judge everything: reading order and wording need a person.
+// button, and each stop shows an outline. An error in the browser console fails the page too, such
+// as something the Content-Security-Policy in src/_headers blocked. axe can't judge everything: reading order and wording need a person.
 import { AxeBuilder } from "@axe-core/playwright"
 import { chromium } from "playwright-core"
 import { pages, serve } from "./site.js"
@@ -69,11 +70,17 @@ try {
     await Promise.all(
       pages().map(async (path) => {
         const page = await context.newPage()
+        const errors = []
+        page.on("pageerror", (error) => errors.push(`script: ${error.message}`))
+        page.on("console", (message) => {
+          if (message.type() === "error") errors.push(`console: ${message.text()}`)
+        })
         await page.goto(site.url + path)
         const problems = [
           ...(await axeProblems(page)),
           ...(await overflowProblems(page)),
           ...(await keyboardProblems(page)),
+          ...errors,
         ]
         failed += problems.length
         console.log(`${problems.length ? "FAIL" : "ok  "} ${label} ${path}`)

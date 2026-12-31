@@ -16,7 +16,7 @@
 # For reloadable site metadata like title, SEO description, social media
 # handles, etc., take a look at `src/_data/site_metadata.yml`
 
-Bridgetown.configure do |_config|
+Bridgetown.configure do |config|
   # The base hostname & protocol for your site, e.g. https://example.com
   # Absolute links (the feed, canonical URLs) use it; page links stay relative.
   url "https://knightoftheoldcode.dev"
@@ -30,6 +30,10 @@ Bridgetown.configure do |_config|
       permalink "/posts/:slug/"
     end
   end
+
+  # Files starting with an underscore stay out of the build unless named here.
+  # Cloudflare Pages reads this one for the response headers.
+  config.include << "_headers"
 
   # Available options are `erb` (default), `serbea`, or `liquid`
   template_engine "erb"
