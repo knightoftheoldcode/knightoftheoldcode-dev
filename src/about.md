@@ -26,3 +26,4 @@ This site is built in the open, from the first commit. The [repo](<%= site.metad
 - [curtisspendlove](https://github.com/curtisspendlove) on GitHub, for me
 - [LinkedIn](https://www.linkedin.com/in/curtisspendlove)
 - [What I'm working on now](<%= relative_url '/now/' %>)
+- [Resume](<%= relative_url '/resume/' %>)

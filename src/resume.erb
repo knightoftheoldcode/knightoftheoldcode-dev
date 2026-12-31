@@ -1,0 +1,87 @@
+---
+layout: default
+title: Resume
+description: Curtis Spendlove's resume. Thirty years of building and running production systems, now platform engineering and DevOps.
+command: cat resume.yml
+---
+<% resume = site.data.resume %>
+<article class="resume">
+  <header class="resume-header">
+    <h1><%= resume.name %></h1>
+    <p class="resume-headline"><%= resume.headline %></p>
+    <ul class="resume-contact">
+      <li><%= resume.location %></li>
+      <% resume.links.each do |link| %>
+        <li><a href="<%= link.url %>"><%= link.label %></a></li>
+      <% end %>
+    </ul>
+  </header>
+
+  <section aria-labelledby="summary">
+    <h2 id="summary">Summary</h2>
+    <p><%= resume.summary %></p>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <% resume.experience.each do |job| %>
+      <div class="job">
+        <h3><%= job.company %> <span class="meta resume-meta"><%= job.location %></span></h3>
+        <% job.roles.each do |role| %>
+          <div class="role">
+            <p class="role-title"><strong><%= role.title %></strong> <span class="meta resume-meta"><%= role.start %> to <%= role.end %></span></p>
+            <% if role.highlights&.any? %>
+              <ul>
+                <% role.highlights.each do |item| %><li><%= item.strip %></li><% end %>
+              </ul>
+            <% end %>
+            <% if role.stack %><p class="meta">Stack: <%= role.stack %></p><% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="job">
+      <h3>Earlier roles <span class="meta resume-meta"><%= resume.earlier.span %></span></h3>
+      <ul>
+        <% resume.earlier.roles.each do |role| %>
+          <li><strong><%= role.company %></strong>, <%= role.title %>: <%= role.summary.strip %></li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <% resume.projects.each do |project| %>
+      <div class="job">
+        <h3>
+          <% if project.url %><a href="<%= project.url %>"><%= project.name %></a><% else %><%= project.name %><% end %>
+          <% if project.status %><span class="meta resume-meta"><%= project.status %></span><% end %>
+        </h3>
+        <ul>
+          <% project.highlights.each do |item| %><li><%= item.strip %></li><% end %>
+        </ul>
+      </div>
+    <% end %>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl class="skills">
+      <% resume.skills.each do |skill| %>
+        <dt><%= skill.area %></dt>
+        <dd><%= skill.items %></dd>
+      <% end %>
+    </dl>
+  </section>
+
+  <section aria-labelledby="certifications">
+    <h2 id="certifications">Certifications</h2>
+    <ul>
+      <% resume.certifications.each do |cert| %>
+        <li><%= cert.name %><% if cert.status %>: <%= cert.status %><% end %></li>
+      <% end %>
+    </ul>
+  </section>
+</article>
