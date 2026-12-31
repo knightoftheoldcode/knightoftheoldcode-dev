@@ -1,0 +1,137 @@
+# The resume, as data. /resume/ renders it, and the PDF (#65) and the character sheet come from
+# the same file, so the text lives in one place. This is the public copy: no street address and
+# no phone. Dates are years, as text, so "present" fits too.
+
+name: Curtis Spendlove
+headline: Lead Engineer · Platform and DevOps
+location: Remote, Mountain Time
+links:
+  - label: knightoftheoldcode.dev
+    url: https://knightoftheoldcode.dev
+  - label: github.com/curtisspendlove
+    url: https://github.com/curtisspendlove
+  - label: linkedin.com/in/curtisspendlove
+    url: https://www.linkedin.com/in/curtisspendlove/
+
+summary: >-
+  Lead engineer with 30 years building and running production systems, from on-premises J2EE
+  platforms to cloud-hosted SaaS. Architected a self-service infrastructure platform that
+  provisions VPS and bare-metal servers on demand, with single sign-on, automated load testing
+  and metrics dashboards. Led architecture and mentored development teams for over a decade. Now
+  focused on platform engineering and DevOps leadership: Linux automation, CI/CD, Kubernetes and
+  infrastructure as code.
+
+experience:
+  - company: Cayuse Commercial Services
+    location: Remote
+    roles:
+      - title: Data and Reporting Lead
+        start: "20XX" # TODO(Curtis): start year
+        end: present
+        highlights: [] # TODO(Curtis): scope, one outcome with a number, any CI or infra you own
+      - title: Software Project Delivery Manager
+        start: "2017"
+        end: "20XX" # TODO(Curtis): end year
+        highlights:
+          - >-
+            Architected and led delivery of a self-service infrastructure platform that schedules,
+            provisions and deprovisions VPS and bare-metal servers, on demand and from user
+            reservations.
+          - Integrated Azure Active Directory single sign-on.
+          - >-
+            Automated load testing of provisioned systems, with the results and platform metrics in
+            admin dashboards.
+        stack: Angular, Node.js, Azure
+
+  - company: Acima Credit
+    location: Sandy, UT
+    roles:
+      - title: Senior Engineer
+        start: "2016"
+        end: "2017"
+        highlights:
+          - >-
+            Architected and led a versioned document-generation service: tokenized Word templates
+            filled over REST with customer data, rendered to PDF and stored in AWS S3.
+        stack: Ruby on Rails, AWS (EC2, S3)
+
+  - company: MediaRif, Inc.
+    location: Kaysville, UT
+    roles:
+      - title: Lead Architect and Senior Developer
+        start: "2005"
+        end: "2016"
+        highlights:
+          - >-
+            Led the migration of a multimillion-line J2EE enterprise application from Rackspace and
+            on-premises hosting to a cloud-hosted Angular and Node application on Heroku.
+          - >-
+            Architected and ran large J2EE enterprise applications in production on Rackspace and
+            on-premises infrastructure.
+          - >-
+            Mentored junior developers through weekly code reviews and teaching sessions, and wrote
+            the technical documentation for complex systems.
+          - >-
+            Built a customer-facing mobile app (PhoneGap), plus C# tools for QA: a silent print
+            queue and an error-notification tray app.
+        stack: Java/J2EE, Angular, Node.js, C#, Heroku, Rackspace
+
+earlier:
+  span: 1997 to 2005
+  roles:
+    - company: Teleperformance USA
+      title: Support Team Supervisor
+      summary: >-
+        Supervised technical support teams and built PHP tracking tools, including map-based
+        coverage lookups.
+    - company: Ogden City School District
+      title: District Programmer
+      summary: >-
+        Architected a multimillion-line student records system, with data warehousing and
+        reporting for state and federal compliance.
+    - company: Streamlined Information Systems
+      title: Conversion Specialist
+      summary: Data conversion to DB2, and Win32 UI work in Delphi.
+
+projects:
+  - name: knightoftheoldcode.dev
+    url: https://github.com/knightoftheoldcode/knightoftheoldcode-dev
+    highlights:
+      - >-
+        This site, built in public: Bridgetown on Cloudflare Pages, with CI that lints, tests,
+        scans for secrets and checks accessibility, links and Lighthouse budgets before each
+        deploy.
+      - DNS and hosting managed with Terraform; every pull request gets a preview deploy.
+  - name: Cross-platform workstation bootstrap
+    highlights:
+      - >-
+        Idempotent tooling that provisions Arch Linux, Windows with WSL 2, and macOS machines from
+        code: packages, shell, editor, SSH agent, and updates pulled on wake.
+      - GitHub Actions CI on every repo, squash-only merges, and a plan toward self-hosted runners.
+  - name: DevLab
+    status: in progress
+    highlights:
+      - >-
+        A personal platform lab: all-flash storage and a 3-node Kubernetes cluster being built,
+        with out-of-band access.
+      - >-
+        Planned showcases: one workload deployed three ways (bare metal, Docker, Kubernetes) with
+        infrastructure as code, CI/CD, and Prometheus and Grafana observability.
+
+skills:
+  - area: Platform and DevOps
+    items: Linux (Arch, Ubuntu, Debian), Bash automation, GitHub Actions, nginx, Traefik, SSO (Azure AD)
+  - area: Cloud
+    items: AWS (EC2, S3), Azure, Cloudflare, Heroku, DigitalOcean
+  - area: Languages and frameworks
+    items: Ruby on Rails, JavaScript, Node.js, Angular, Java, C#, Python, SQL
+  - area: Data
+    items: PostgreSQL, MySQL, SQL Server, Oracle, Redis, MongoDB, data warehousing and reporting
+  - area: Testing
+    items: RSpec, Minitest, Jest
+  - area: In progress
+    items: Kubernetes (CKA), Terraform, Prometheus and Grafana
+
+certifications:
+  - name: Certified Kubernetes Administrator (CKA)
+    status: in progress

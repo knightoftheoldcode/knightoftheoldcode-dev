@@ -363,3 +363,90 @@ hr {
   border-top: 1px solid var(--color-line);
   margin: var(--space-7) 0;
 }
+
+/* Resume: data from src/_data/resume.yml */
+.resume {
+  max-width: var(--measure);
+}
+.resume-header {
+  margin-bottom: var(--space-6);
+}
+.resume-header h1 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+}
+.resume-headline {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-strong);
+  font: var(--weight-medium) var(--text-lg) / var(--leading-heading) var(--font-heading);
+}
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font: var(--text-sm) / var(--leading-body) var(--font-mono);
+}
+.resume section {
+  margin-top: var(--space-6);
+}
+.resume .job {
+  margin-top: var(--space-5);
+}
+.resume .job h3 {
+  margin-bottom: var(--space-2);
+}
+.resume .job h3 .meta,
+.resume .role-title .meta {
+  display: inline;
+  margin-left: var(--space-2);
+}
+.resume .role {
+  margin-top: var(--space-3);
+}
+.resume .role-title {
+  margin: 0;
+}
+.resume ul {
+  margin: var(--space-2) 0;
+}
+.skills {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.skills dt {
+  color: var(--color-text-strong);
+  font-weight: var(--weight-bold);
+}
+.skills dd {
+  margin: 0;
+}
+@media (max-width: 36rem) {
+  .skills {
+    grid-template-columns: 1fr;
+  }
+  .skills dd {
+    margin-bottom: var(--space-2);
+  }
+}
+
+/* Print: the resume first, but any page prints clean. The PDF (#65) builds on this. */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip {
+    display: none;
+  }
+  main {
+    padding: 0;
+  }
+  .resume a {
+    color: inherit;
+  }
+}

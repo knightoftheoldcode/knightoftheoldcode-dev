@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="wrap">
-    <p><%= metadata.title %> · <a href="<%= relative_url '/feed.xml' %>">RSS</a> · <a href="<%= metadata.repo %>">Source on GitHub</a></p>
+    <p><%= metadata.title %> · <a href="<%= relative_url '/feed.xml' %>">RSS</a> · <a href="<%= relative_url '/resume/' %>">Resume</a> · <a href="<%= metadata.repo %>">Source on GitHub</a></p>
     <% if ENV["BUILD_LOG_URL"] %>
       <%# CI only. scripts/build-log.js fills in the @@ placeholders before the deploy. %>
       <p class="build-log"><a href="<%= ENV["BUILD_LOG_URL"] %>">Build log</a>: built in @@BUILD_SECONDS@@ s · Lighthouse @@LIGHTHOUSE@@ · @@DEPLOY@@</p>
