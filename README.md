@@ -120,7 +120,7 @@ The build writes `sitemap.xml` (`src/sitemap.erb`) with every visible page, by t
 
 `src/_headers` sets the headers Cloudflare Pages sends with every response. The Content-Security-Policy allows only files from this site: no inline scripts or styles, no other origins, no frames. A post that needs more, such as a video, means changing the policy in the same PR. The browser checks serve the build with these headers and fail on anything the policy blocks. The local server, `bin/bridgetown start`, doesn't send them.
 
-HSTS (`Strict-Transport-Security`) starts at five minutes and goes up in steps: a day, a week, a month, a year. `includeSubDomains` waits until every subdomain is confirmed on HTTPS.
+HSTS (`Strict-Transport-Security`) is set to a year. It skipped the usual slow steps up from five minutes because browsers already force HTTPS on every `.dev` domain. `includeSubDomains` waits until every subdomain is confirmed on HTTPS.
 
 ## Fonts
 
